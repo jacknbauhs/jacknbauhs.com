@@ -191,32 +191,182 @@
     label();
   })();
 
-  /* ---------- the weekly movers carousel: the board's own slides, newest week that has rendered ---------- */
+  /* ---------- the weekly movers carousel: the board's slides, animated from its own nightly numbers ----------
+     Same picks and same math as the board's share/render.py (top 5 rises, top 5 falls, 3-day medians at each end).
+     If the data doesn't load, the board's still slides show instead. Reduced motion shows every slide finished. */
   (function () {
     var box = document.querySelector("[data-movers]"); if (!box) return;
-    var track = box.querySelector("[data-track]"), out = BOARD + "/share/out/";
+    var track = box.querySelector("[data-track]"), playBtn = box.querySelector("[data-play]"), out = BOARD + "/share/out/";
+    var EACH = 5, DAY = 864e5, HOLD = 6500;
+    var MEANING = { ORGANIC: "The checked sales hold up.", UNCONFIRMED: "No checked sales behind it yet." };
+
+    /* --- the still slides, for when the data can't be read --- */
     function weekName(back) {
       var n = new Date(), d = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate() - 7 * back));
       d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
       var w = Math.ceil(((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7);
       return "movers-" + d.getUTCFullYear() + "-W" + ("0" + w).slice(-2) + "-";
     }
-    function add(src, alt) {
+    function addStill(src, alt) {
       var li = document.createElement("li"), a = document.createElement("a"), im = document.createElement("img");
       a.href = BOARD; im.alt = alt; im.loading = "lazy"; im.width = 1080; im.height = 1350; im.src = src;
       im.onerror = function () { li.remove(); }; a.appendChild(im); li.appendChild(a); track.appendChild(li);
     }
-    function tryWeek(back) {
-      if (back > 2) { add(out + "site/latest-movers.png", "Biggest movers of the week, cover"); box.hidden = false; return; }
+    function stills(back) {
+      if (back > 2) { addStill(out + "site/latest-movers.png", "Biggest movers of the week, cover"); box.hidden = false; return; }
       var name = weekName(back), probe = new Image();
-      probe.onload = function () { for (var i = 1; i <= 12; i++) add(out + name + ("0" + i).slice(-2) + ".png", i === 1 ? "Biggest movers of the week, cover" : "Weekly movers, slide " + i); box.hidden = false; };
-      probe.onerror = function () { tryWeek(back + 1); };
+      probe.onload = function () { for (var i = 1; i <= 12; i++) addStill(out + name + ("0" + i).slice(-2) + ".png", i === 1 ? "Biggest movers of the week, cover" : "Weekly movers, slide " + i); box.hidden = false; };
+      probe.onerror = function () { stills(back + 1); };
       probe.src = out + name + "01.png";
     }
-    function move(dir) { var li = track.querySelector("li"); if (li) track.scrollBy({ left: dir * (li.offsetWidth + 14), behavior: reduced ? "auto" : "smooth" }); }
-    box.querySelector("[data-prev]").addEventListener("click", function () { move(-1); });
-    box.querySelector("[data-next]").addEventListener("click", function () { move(1); });
-    tryWeek(0);
+
+    /* --- the numbers --- */
+    function ms(iso) { return Date.parse(String(iso).slice(0, 10) + "T00:00:00Z"); }
+    function dayName(t) { return fmtDate(new Date(t).toISOString()); }
+    function usd(n) { return money(n * 100); }
+    function usdShort(n) { return n >= 1000 ? "$" + (Math.round(n / 100) / 10) + "k" : usd(n); }
+    function priceOn(ser, t) { var p = null; ser.forEach(function (x) { if (ms(x[0]) <= t) p = x[1]; }); return p; }
+    function weekEnds(ser, end) {
+      var r = [7, 0].map(function (back) {
+        var v = [0, 1, 2].map(function (i) { return priceOn(ser, end - (back + i) * DAY); });
+        return v.indexOf(null) > -1 ? null : v.sort(function (a, b) { return a - b; })[1];
+      });
+      return r[0] == null || r[1] == null ? null : r;
+    }
+    function names(m, num) {
+      var name = String(m.name), extra = "", p = /^(.+?)\s*\(([^()]+)\)$/.exec(name);
+      if (name.length > 24 && p) { name = p[1]; extra = p[2]; }
+      return { name: name.replace(/\s*\(([^()]+)\)/g, " · $1"), line: [extra, m.set, num ? "#" + num : "", m.variant].filter(Boolean).join(" · ") };
+    }
+
+    /* --- the chart: a step line, since a price holds until it changes --- */
+    function chartData(ser, end, last) {
+      var first = end - 30 * DAY, p0 = priceOn(ser, first), path = p0 == null ? [] : [[first, p0]];
+      ser.forEach(function (x) { var t = ms(x[0]); if (t > first && t <= end) path.push([t, x[1]]); });
+      if (!path.length) return null;
+      path.push([end, path[path.length - 1][1]]);
+      if (last && last.price != null) path.push([end, last.price]);
+      var ps = path.map(function (x) { return x[1]; }), lo = Math.min.apply(0, ps), hi = Math.max.apply(0, ps);
+      if (hi - lo < Math.max(hi * 0.04, 0.5)) { var g = Math.max(hi * 0.02, 0.25); lo -= g; hi += g; }
+      var pad = (hi - lo) * 0.14; lo = Math.max(lo - pad, 0); hi += pad;
+      var W = 200, H = 262, L = 42, R = 14, T = 38, B = 28, t0 = path[0][0], span = Math.max(end - t0, DAY);
+      function x(t) { return L + (W - L - R) * (t - t0) / span; }
+      function y(p) { return T + (H - T - B) * (1 - (p - lo) / (hi - lo)); }
+      return { path: path, lo: lo, hi: hi, W: W, H: H, L: L, R: R, T: T, B: B, t0: t0, end: end, x: x, y: y };
+    }
+    function chartSvg(c, up, id) {
+      var n1 = function (v) { return v.toFixed(1); }, right = c.W - c.R, wx = c.x(c.end - 7 * DAY), d = "M" + n1(c.x(c.path[0][0])) + " " + n1(c.y(c.path[0][1])), ticks = "";
+      c.path.slice(1).forEach(function (p) { d += " H" + n1(c.x(p[0])) + " V" + n1(c.y(p[1])); });
+      var raw = (c.hi - c.lo) / 4, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), step = [1, 2, 2.5, 5, 10].filter(function (m) { return m * mag >= raw * 0.9999; })[0] * mag;
+      for (var k = Math.ceil(c.lo / step); k * step <= c.hi; k++) ticks += '<path class="grid" d="M' + c.L + " " + n1(c.y(k * step)) + "H" + right + '"/><text class="ax" text-anchor="end" x="' + (c.L - 5) + '" y="' + n1(c.y(k * step) + 3.5) + '">' + esc(usdShort(k * step)) + "</text>";
+      return '<svg viewBox="0 0 ' + c.W + " " + c.H + '" class="' + (up ? "up" : "down") + '"><defs><linearGradient id="' + id + 'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".36"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>' +
+        '<clipPath id="' + id + 'c"><rect data-clip x="0" y="0" width="' + c.W + '" height="' + c.H + '"/></clipPath></defs>' +
+        '<rect class="week" x="' + n1(wx) + '" y="' + (c.T - 10) + '" width="' + n1(right - wx) + '" height="' + (c.H - c.B - c.T + 10) + '"/><text class="wk" text-anchor="end" x="' + right + '" y="' + (c.T - 16) + '">7 DAYS</text>' + ticks +
+        '<g clip-path="url(#' + id + 'c)"><path d="' + d + " V" + (c.H - c.B) + " H" + n1(c.x(c.path[0][0])) + ' Z" fill="url(#' + id + 'g)"/><path class="ln" d="' + d + '"/></g>' +
+        '<g data-dot><rect class="halo" x="-9" y="-9" width="18" height="18"/><rect class="dot" x="-4" y="-4" width="8" height="8"/></g><text class="pr" data-price text-anchor="end"></text>' +
+        '<text class="ax" x="' + c.L + '" y="' + (c.H - 9) + '">' + esc(dayName(c.t0)) + '</text><text class="ax" text-anchor="end" x="' + right + '" y="' + (c.H - 9) + '">' + esc(dayName(c.end)) + "</text></svg>";
+    }
+
+    /* --- the slides --- */
+    var slides = [];
+    function slide(cls, kicker, href, label, body) {
+      var li = document.createElement("li");
+      li.innerHTML = '<a class="mv ' + cls + '" href="' + esc(href) + '" aria-label="' + esc(label) + '"><span class="mv-in" aria-hidden="true"><i class="tw t1"></i><i class="tw t2"></i><i class="tw t3"></i>' +
+        '<span class="mv-top"><img src="' + BASE + '/assets/img/logo-helmet.png" alt=""><b>Astronaut Time</b><span>' + esc(kicker) + "</span></span>" + body + "</span></a>";
+      track.appendChild(li);
+      var s = { li: li, el: li.firstChild, raf: 0, on: false }; slides.push(s); return s;
+    }
+    function image(id) { return "https://tcgplayer-cdn.tcgplayer.com/product/" + encodeURIComponent(id) + "_400w.jpg"; }
+
+    function build(mv, index, sets) {
+      var items = mv.items.filter(function (m) { return m && m.name && typeof m.change_pct === "number"; }), end = ms(mv.as_of);
+      var ups = items.filter(function (m) { return m.change_pct > 0; }).sort(function (a, b) { return b.change_pct - a.change_pct; }).slice(0, EACH);
+      var downs = items.filter(function (m) { return m.change_pct < 0; }).sort(function (a, b) { return a.change_pct - b.change_pct; }).slice(0, EACH);
+      var all = ups.concat(downs), n = all.length + 2, span = dayName(end - 7 * DAY) + " to " + dayName(end), foot = '<span class="mv-bot"><span>board.jacknbauhs.com</span><span>TCGplayer · ' + esc(dayName(end)) + "</span></span>";
+      slide("mv-cover", "1/" + n, BOARD, "Biggest movers of the week on TCGplayer, " + span + ". " + all.map(function (m) { return m.name + " " + pct(m.change_pct, 1); }).join("; "),
+        '<span class="eye">Pokémon cards · ' + esc(span) + '</span><strong class="ttl">Biggest movers<br>of the week.</strong><span class="sub">The ' + ups.length + " biggest rises and " + downs.length + " biggest falls, by TCGplayer market price.</span>" +
+        '<span class="deal">' + all.map(function (m, i) { return '<span style="--i:' + i + '"><img src="' + image(m.id) + '" alt=""><em class="' + (m.change_pct > 0 ? "up" : "down") + '">' + esc(pct(m.change_pct, 1)) + "</em></span>"; }).join("") + "</span>" +
+        '<span class="swipe">Swipe <img src="' + BOARD + '/assets/hourglass.svg" alt=""> <i>→</i></span>' + foot);
+      all.forEach(function (m, i) {
+        var c = index[m.id], set = c && sets[c.set_slug], ser = (((set || {}).cards || {})[(c || {}).slug] || {}).series || [];
+        var up = m.change_pct > 0, last = m.last || {}, ends = weekEnds(ser, end), nm = names(m, (c || {}).number || m.number), lab = String(m.label || "");
+        if (ends && Math.abs((ends[1] / ends[0] - 1) * 100 - m.change_pct) > 0.15) ends = null; // never a figure the board doesn't back
+        var cd = chartData(ser, end, last), shown = lab === "ORGANIC" ? "Clean" : lab.replace(/_/g, " ").toLowerCase();
+        var s = slide(up ? "is-up" : "is-down", (i + 2) + "/" + n, c ? BOARD + "/pokemon/" + c.slug + ".html" : BOARD,
+          m.name + ", " + (m.set || "") + ": TCGplayer market price " + pct(m.change_pct, 1) + " over 7 days" + (ends ? ", from a " + usd(ends[0]) + " median to " + usd(ends[1]) : "") + (last.price != null ? ". Latest " + usd(last.price) : "") + ". " + sentence(shown),
+          '<span class="eye">' + (up ? "Rise" : "Fall") + " no. " + (up ? i + 1 : i + 1 - ups.length) + ' · last 7 days</span><strong class="ttl nm' + (nm.name.length > 26 ? " xl" : nm.name.length > 17 ? " l" : "") + '">' + esc(nm.name) + '</strong><span class="sub one">' + esc(nm.line) + "</span>" +
+          '<span class="mid"><span class="pic"><img src="' + image(m.id) + '" alt=""><i class="shine"></i></span><span class="plot">' + (cd ? chartSvg(cd, up, "mv" + i) : "") + "</span></span>" +
+          '<span class="stats"><span><small>Week start</small><b>' + (ends ? esc(usd(ends[0])) : "—") + '</b></span><span class="chg ' + (up ? "up" : "down") + '"><small>7-day change</small><b><i>' + (up ? "▲" : "▼") + "</i> <span data-pct></span></b></span><span><small>Week end</small><b>" + (ends ? esc(usd(ends[1])) : "—") + "</b></span></span>" +
+          '<span class="lab"><em>' + esc(shown) + "</em>" + esc(MEANING[lab] || "") + "</span>" + foot);
+        s.pct = Math.abs(m.change_pct); s.pctEl = s.el.querySelector("[data-pct]"); s.c = cd; s.last = last;
+        s.clip = s.el.querySelector("[data-clip]"); s.dot = s.el.querySelector("[data-dot]"); s.price = s.el.querySelector("[data-price]");
+      });
+      slide("mv-end", n + "/" + n, BOARD, "How to read these. Every number is TCGplayer's market price for that exact printing. Open the board.",
+        '<span class="eye">How to read these</span><strong class="ttl">Every move,<br>labeled.</strong><span class="rules"><span>Every number is TCGplayer’s market price for that exact printing, stored each night.</span><span>Week start and week end are the median of 3 days, so a one-day spike can’t make the list.</span><span>Unconfirmed means no checked sale is behind the move yet. It’s a price move, not a sale.</span></span>' +
+        '<span class="cta"><img src="' + BASE + '/assets/img/logo-helmet.png" alt=""><span><small>Every card, every night</small><b>Open the board</b></span></span>' + foot);
+      box.hidden = false;
+      slides.forEach(function (s) { draw(s, reduced ? 1 : 0); });
+      run();
+    }
+
+    /* p goes 0 to 1: the line draws left to right, the marker rides it reading out each real stored price */
+    function draw(s, p) {
+      if (s.pctEl) s.pctEl.textContent = (s.pct * (1 - Math.pow(1 - p, 3))).toFixed(1) + "%";
+      var c = s.c; if (!c) return;
+      var t = c.t0 + (c.end - c.t0) * p, v = c.path[0][1];
+      c.path.forEach(function (q) { if (q[0] <= t && (q[0] < c.end || p >= 1)) v = q[1]; });
+      var x = c.x(t), y = c.y(v); if (p > 0 && p < 1 && s.y != null) y = s.y + (y - s.y) * 0.35; s.y = y;
+      s.clip.setAttribute("width", p >= 1 ? c.W : x);
+      s.dot.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")");
+      s.price.setAttribute("x", Math.max(x + 3, c.L + 44).toFixed(1)); s.price.setAttribute("y", (y > c.T + 14 ? y - 12 : y + 21).toFixed(1));
+      s.price.textContent = usd(v);
+    }
+    function start(s) {
+      if (s.on) return; s.on = true; s.el.classList.add("go"); if (reduced || !s.c) { draw(s, 1); return; }
+      var t0 = 0; s.y = null;
+      function f(now) { if (!s.on) return; if (!t0) t0 = now + 450; var p = Math.min(1, Math.max(0, (now - t0) / 2200)); p = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; draw(s, p); if (p < 1) s.raf = requestAnimationFrame(f); else s.el.classList.add("done"); }
+      s.raf = requestAnimationFrame(f);
+    }
+    function reset(s) { if (!s.on || reduced) return; s.on = false; cancelAnimationFrame(s.raf); s.el.classList.remove("go", "done"); draw(s, 0); }
+
+    var auto = !reduced, inView = false, hover = false;
+    function label() { playBtn.textContent = auto ? "\u275A\u275A" : "\u25B6\uFE0E"; playBtn.setAttribute("aria-label", auto ? "Pause the movers slideshow" : "Play the movers slideshow"); box.classList.toggle("paused", !auto); }
+    function stop() { if (auto) { auto = false; label(); } }
+    function run() {
+      if (!("IntersectionObserver" in window)) { slides.forEach(function (s) { s.on = true; s.el.classList.add("go", "done"); draw(s, 1); }); return; }
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var s = slides.filter(function (q) { return q.li === e.target; })[0]; if (e.intersectionRatio >= 0.55) start(s); else if (!e.isIntersecting) reset(s); }); }, { threshold: [0, 0.55] });
+      slides.forEach(function (s) { io.observe(s.li); });
+      new IntersectionObserver(function (e) { inView = e[0].isIntersecting; }, { threshold: 0.5 }).observe(track);
+      playBtn.hidden = false; label();
+      playBtn.addEventListener("click", function () { auto = !auto; label(); if (auto) move(1); });
+      var all = document.querySelector("[data-motion-toggle]"); if (all) all.addEventListener("click", function () { if (all.getAttribute("aria-pressed") === "true") stop(); });
+      ["pointerdown", "wheel", "keydown"].forEach(function (k) { track.addEventListener(k, function (e) { if (k !== "wheel" || Math.abs(e.deltaX) > Math.abs(e.deltaY)) stop(); }, { passive: true }); });
+      track.addEventListener("mouseenter", function () { hover = true; }); track.addEventListener("mouseleave", function () { hover = false; });
+      setInterval(function () { if (auto && inView && !hover && !document.hidden && !track.contains(document.activeElement)) move(1, true); }, HOLD);
+    }
+    function move(dir, wrap) {
+      var li = track.querySelector("li"); if (!li) return;
+      if (wrap && track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) { track.scrollTo({ left: 0, behavior: "smooth" }); return; }
+      track.scrollBy({ left: dir * (li.offsetWidth + 14), behavior: reduced ? "auto" : "smooth" });
+    }
+    box.querySelector("[data-prev]").addEventListener("click", function () { stop(); move(-1); });
+    box.querySelector("[data-next]").addEventListener("click", function () { stop(); move(1); });
+
+    function begin() {
+      Promise.all([load("movers"), load("market/index")]).then(function (r) {
+        var mv = r[0] || {}, index = {}, slugs = {};
+        if (!mv.as_of || !(mv.items || []).length || !r[1]) { stills(0); return; }
+        (r[1].cards || []).forEach(function (c) { index[c.id] = c; });
+        mv.items.forEach(function (m) { if (m && index[m.id]) slugs[index[m.id].set_slug] = 1; });
+        var list = Object.keys(slugs);
+        return Promise.all(list.map(function (s) { return load("market/sets/" + s); })).then(function (d) {
+          var sets = {}; list.forEach(function (s, i) { sets[s] = d[i]; }); build(mv, index, sets);
+        });
+      }).catch(function () { track.innerHTML = ""; slides = []; stills(0); });
+    }
+    /* the box is hidden until it has slides, so watch the band around it and load a screen early */
+    if ("IntersectionObserver" in window) { var near = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { near.disconnect(); begin(); } }, { rootMargin: "900px 0px" }); near.observe(box.parentNode); }
+    else begin();
   })();
 
   /* ---------- go ---------- */
