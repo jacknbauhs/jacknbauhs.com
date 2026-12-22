@@ -50,6 +50,8 @@
 @font-face { font-family: "Unbounded"; font-weight: 600; font-display: swap; src: url("fonts/unbounded-latin-600-normal.woff2") format("woff2"); }
 
 @font-face { font-family: "Pixelify Sans"; font-weight: 700; font-display: swap; src: url("fonts/pixelify-sans-latin-700-normal.woff2") format("woff2"); }
+/* Clearer E, G, B and C: these four replace Pixelify's, which all share one rounded box. Must come after the font above. */
+@font-face{font-family:"Pixelify Sans";src:url(fonts/at-pixel-letters.ttf) format("truetype");font-weight:700;font-display:swap;unicode-range:U+42-43,U+45,U+47}
 
 /* Base */
 *, *::before, *::after { box-sizing: border-box; }
