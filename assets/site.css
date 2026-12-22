@@ -34,7 +34,7 @@
   --font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --display: "Unbounded", "Geist", system-ui, sans-serif;
-  --pixel: "Pixelify Sans", "Geist Mono", ui-monospace, monospace;
+  --pixel: "Jersey 10", "Geist Mono", ui-monospace, monospace;
   --cream: #FBE7A6;
   --gutter: clamp(16px, 4.4vw, 64px);
   --max: 1440px;
@@ -49,9 +49,8 @@
 @font-face { font-family: "Geist Mono"; font-weight: 600; font-display: swap; src: url("fonts/geist-mono-latin-600-normal.woff2") format("woff2"); }
 @font-face { font-family: "Unbounded"; font-weight: 600; font-display: swap; src: url("fonts/unbounded-latin-600-normal.woff2") format("woff2"); }
 
-@font-face { font-family: "Pixelify Sans"; font-weight: 700; font-display: swap; src: url("fonts/pixelify-sans-latin-700-normal.woff2") format("woff2"); }
-/* Clearer E, G, B and C: these four replace Pixelify's, which all share one rounded box. Must come after the font above. */
-@font-face{font-family:"Pixelify Sans";src:url(fonts/at-pixel-letters.ttf) format("truetype");font-weight:700;font-display:swap;unicode-range:U+42-43,U+45,U+47}
+/* Headings: Jersey 10 (SIL OFL). size-adjust makes it as big as the old pixel font, so every size in this file still works. */
+@font-face { font-family: "Jersey 10"; src: url(fonts/jersey-10-latin-400-normal.woff2) format("woff2"); font-weight: 400 700; font-display: swap; size-adjust: 130%; }
 
 /* Base */
 *, *::before, *::after { box-sizing: border-box; }
