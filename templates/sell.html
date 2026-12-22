@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="page-hero" aria-labelledby="h">
+  <div class="wrap">
+    <p class="kicker">Local to Chicagoland</p>
+    <h1 id="h">Sell your Pokémon collection</h1>
+    <p class="lede">Send a few photos and a rough count, and we look up what your cards have actually sold for. If we make a deal, you are paid the same day.</p>
+    <p class="body" style="margin-top:14px">Binders, old collections, singles, graded cards and sealed product, any size.</p>
+    <div class="button-row" style="margin-top:22px"><a class="btn" href="mailto:{{ links.email }}?subject=Selling%20my%20collection&amp;body=Name%3A%0APhone%3A%0ACity%3A%0AWhat%20do%20you%20have%3F%0A%0A(Attach%20a%20few%20photos.)">Email your photos</a></div>
+    <p class="note" style="margin-top:12px">Or write to <a href="mailto:{{ links.email }}">{{ links.email }}</a> with your name, phone, city and what you have.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="section-head"><div><p class="kicker">Before you decide</p><h2 id="how-h">How we buy</h2></div></div>
+    <div class="cards sell-cards">
+      <div class="card"><h3>How is the offer set?</h3><p class="line">We look up what your cards have recently sold for and pay a stated percentage of that. You see the sales we used and the percentage before you decide.</p></div>
+      <div class="card"><h3>Where do we meet?</h3><p class="line">In a public place in the Chicago area, during the day. Cards are checked for authenticity in person before payment.</p></div>
+      <div class="card"><h3>When do I get paid?</h3><p class="line">The same day we agree on a price. We both sign a simple one-page purchase agreement, and you keep a copy. All sales are final. You must be 18 or older and own the cards you are selling.</p></div>
+      <div class="card"><h3>What about my information?</h3><p class="line">What you send is used only to respond about your collection. It is never sold or shared.</p></div>
+    </div>
+    <p class="note" style="margin-top:18px">We may decline any collection, and you may decline any offer.</p>
+  </div>
+</section>
+{% endblock %}

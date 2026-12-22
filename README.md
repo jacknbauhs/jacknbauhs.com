@@ -26,12 +26,13 @@ Run it locally: `pip install jinja2 markdown pillow`, then `python tools/build.p
 
 ## Cutover checklist (moving www from Squarespace)
 
-1. Check in Squarespace's domain panel that the domain stays manageable without the site plan, and where Google Workspace is billed.
-2. Add a file named `CNAME` at the repo root containing `www.jacknbauhs.com`, commit.
-3. Settings, Pages: custom domain `www.jacknbauhs.com`, then Enforce HTTPS once the check passes.
-4. Squarespace DNS: `www` CNAME to `jacknbauhs.github.io`; apex `@` A records to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. Leave every MX, DKIM, SPF and the `board` CNAME alone.
-5. In the board repo, point the header tabs at the new paths (`/astronaut-time/`, `/film/`, `/sales/`, `/about/`, `/contact/`).
-6. Turn off Squarespace auto-renew before Oct 28. Keep the domain registration.
+The domain is registered at Squarespace separately from the website plan, and Google bills Workspace directly. The prepared change is the `domain-switch` branch; its last commit adds `CNAME`.
+
+1. Settings, Pages: custom domain `www.jacknbauhs.com`. The site deploys from GitHub Actions, so this setting is what counts; the `CNAME` file only tells the build to drop the preview path.
+2. Merge `domain-switch` into `main`.
+3. Squarespace DNS: delete the Squarespace Defaults preset, then add `www` CNAME `jacknbauhs.github.io` and four apex `@` A records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. Leave every MX, TXT (SPF, DKIM) and the `board` CNAME alone.
+4. Settings, Pages: Enforce HTTPS once the certificate is issued.
+5. Verify pages, email and the board, then cancel the Squarespace website plan only. Keep the domain registration and its auto-renew.
 
 ## Rules
 

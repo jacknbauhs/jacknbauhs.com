@@ -10,6 +10,7 @@
   "nav": [
     {"label": "Astronaut Time", "href": "/astronaut-time/", "key": "astronaut-time"},
     {"label": "Mission Control", "href": "https://board.jacknbauhs.com", "key": "board", "live": true},
+    {"label": "Sell Your Collection", "href": "/sell-your-collection/", "key": "sell"},
     {"label": "Film & Directing", "href": "/film/", "key": "film"},
     {"label": "Sales & Strategy", "href": "/sales/", "key": "sales"},
     {"label": "About", "href": "/about/", "key": "about"},

@@ -2,9 +2,9 @@
   "email": "jack@jacknbauhs.com",
   "formspree_id": "",
   "channels": [
-    {"name": "YouTube", "handle": "Astronaut Time", "url": "", "note": "Jack: paste the channel URL"},
-    {"name": "TikTok", "handle": "@astronauttime", "url": "https://www.tiktok.com/@astronauttime"},
-    {"name": "Instagram", "handle": "@astronaut_time_TCG", "url": "https://www.instagram.com/astronaut_time_tcg/"},
+    {"name": "YouTube", "handle": "Astronaut Time", "url": "https://www.youtube.com/@astronaut_time_tcg"},
+    {"name": "TikTok", "handle": "@astronaut.time", "url": "https://www.tiktok.com/@astronaut.time"},
+    {"name": "Instagram", "handle": "@astronaut._time", "url": "https://www.instagram.com/astronaut._time/"},
     {"name": "Facebook", "handle": "@astronaut_time_TCG", "url": "https://www.facebook.com/astronaut_time_TCG"},
     {"name": "Whatnot", "handle": "Astronaut Time", "url": "https://www.whatnot.com/s/NP78DwK8"}
   ],

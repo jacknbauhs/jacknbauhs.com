@@ -90,6 +90,8 @@ def main():
     about_html = markdown.markdown((ROOT / "content" / "about.md").read_text(encoding="utf-8"))
     pages.append(page("about.html", "/about/", "about", "About | Jack Bauhs", "Chicago-born director, sales strategist, and founder of Astronaut Time.", about_html=about_html))
     pages.append(page("contact.html", "/contact/", "contact", "Contact | Jack Bauhs", "Film, sales, Astronaut Time, or the board. One inbox."))
+    pages.append(page("sell.html", "/sell-your-collection/", "sell", "Sell Your Pokémon Collection | Chicago | Astronaut Time",
+                      "Local to Chicagoland. Send a few photos and a rough count, see the real sales behind the offer, and get paid the same day."))
     page("404.html", "/404.html", "404", "Not found | Jack Bauhs", "Nothing here.")
 
     # Redirect stubs at the old Squarespace paths.
