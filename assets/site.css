@@ -311,3 +311,4 @@ h1, h2, .px, .doors b { font-family: var(--pixel); font-weight: 700; text-transf
 .movers-track { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--accent) var(--surface); padding-bottom: 12px; }
 .movers-track li { flex: 0 0 min(80vw, 400px); scroll-snap-align: start; }
 .movers-track img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--surface); }
+.film-alt { margin: 10px 0 18px; font-size: 14px; }

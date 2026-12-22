@@ -13,6 +13,7 @@
     {% for v in p.videos %}
     <article class="film-entry">
       <div class="video-frame"><iframe src="https://player.vimeo.com/video/{{ v.vimeo }}?h={{ v.hash }}&title=0&byline=0&portrait=0&dnt=1" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="{{ v.title }}"></iframe></div>
+      <p class="film-alt"><a href="https://vimeo.com/{{ v.vimeo }}/{{ v.hash }}" rel="noopener">Not playing? Watch on Vimeo &rarr;</a></p>
       <h2>{{ v.title }}</h2>
       <dl class="credits">
         {% for role, name in v.credits %}<div><dt>{{ role }}</dt><dd>{{ name }}</dd></div>{% endfor %}

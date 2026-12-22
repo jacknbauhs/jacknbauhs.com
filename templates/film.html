@@ -12,6 +12,7 @@
   <div class="wrap">
     <div class="section-head"><div><p class="kicker">The reel</p><h2 id="reel-h">{{ film.reel.title }}</h2></div></div>
     <div class="video-frame"><iframe src="https://player.vimeo.com/video/{{ film.reel.vimeo }}?h={{ film.reel.hash }}&title=0&byline=0&portrait=0&dnt=1" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="{{ film.reel.title }}"></iframe></div>
+      <p class="film-alt"><a href="https://vimeo.com/{{ film.reel.vimeo }}/{{ film.reel.hash }}" rel="noopener">Not playing? Watch on Vimeo &rarr;</a></p>
     <p class="note">{{ film.reel.caption }}</p>
   </div>
 </section>
