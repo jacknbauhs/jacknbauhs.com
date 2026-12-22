@@ -191,6 +191,34 @@
     label();
   })();
 
+  /* ---------- the weekly movers carousel: the board's own slides, newest week that has rendered ---------- */
+  (function () {
+    var box = document.querySelector("[data-movers]"); if (!box) return;
+    var track = box.querySelector("[data-track]"), out = BOARD + "/share/out/";
+    function weekName(back) {
+      var n = new Date(), d = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate() - 7 * back));
+      d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+      var w = Math.ceil(((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7);
+      return "movers-" + d.getUTCFullYear() + "-W" + ("0" + w).slice(-2) + "-";
+    }
+    function add(src, alt) {
+      var li = document.createElement("li"), a = document.createElement("a"), im = document.createElement("img");
+      a.href = BOARD; im.alt = alt; im.loading = "lazy"; im.width = 1080; im.height = 1350; im.src = src;
+      im.onerror = function () { li.remove(); }; a.appendChild(im); li.appendChild(a); track.appendChild(li);
+    }
+    function tryWeek(back) {
+      if (back > 2) { add(out + "site/latest-movers.png", "Biggest movers of the week, cover"); box.hidden = false; return; }
+      var name = weekName(back), probe = new Image();
+      probe.onload = function () { for (var i = 1; i <= 12; i++) add(out + name + ("0" + i).slice(-2) + ".png", i === 1 ? "Biggest movers of the week, cover" : "Weekly movers, slide " + i); box.hidden = false; };
+      probe.onerror = function () { tryWeek(back + 1); };
+      probe.src = out + name + "01.png";
+    }
+    function move(dir) { var li = track.querySelector("li"); if (li) track.scrollBy({ left: dir * (li.offsetWidth + 14), behavior: reduced ? "auto" : "smooth" }); }
+    box.querySelector("[data-prev]").addEventListener("click", function () { move(-1); });
+    box.querySelector("[data-next]").addEventListener("click", function () { move(1); });
+    tryWeek(0);
+  })();
+
   /* ---------- go ---------- */
   var tilesEls = document.querySelectorAll("[data-board-tiles]");
   var tickerEl = document.querySelector("[data-ticker]");
