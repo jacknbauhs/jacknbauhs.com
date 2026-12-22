@@ -44,6 +44,7 @@ def main():
     links = load("links.json")
     shows = load("shows.json")
     film = load("film.json")
+    shorts = load("shorts.json")
     redirects = load("redirects.json")["map"]
     images = load("images.json")
     build_date = dt.date.today().isoformat()
@@ -58,7 +59,7 @@ def main():
 
     env = Environment(loader=FileSystemLoader(str(ROOT / "templates")), autoescape=select_autoescape(["html"]))
     common = {
-        "site": site, "links": links, "shows": shows, "film": film, "img": img, "stills": stills,
+        "site": site, "links": links, "shows": shows, "film": film, "shorts": shorts, "img": img, "stills": stills,
         "base": base, "build_date": build_date, "year": dt.date.today().year,
         "site_js": json.dumps({"board": site["board"], "base": base}),
     }

@@ -12,6 +12,7 @@
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmtDate(iso) { if (!iso) return ""; var d = String(iso).slice(0, 10).split("-"); return MONTHS[+d[1] - 1] + " " + (+d[2]); }
+  function today() { var n = new Date(); return n.getFullYear() + "-" + ("0" + (n.getMonth() + 1)).slice(-2) + "-" + ("0" + n.getDate()).slice(-2); }
   function monthName(iso) { return MONTHS_LONG[+String(iso).slice(5, 7) - 1]; }
   function pct(n, digits) { if (n == null || isNaN(n)) return "—"; var s = n > 0 ? "+" : (n < 0 ? "−" : ""); return s + Math.abs(n).toFixed(digits || 0) + "%"; }
   function money(c) { if (c == null) return "—"; var n = c / 100; return "$" + (Math.abs(n - Math.round(n)) < 0.005 ? Math.round(n).toLocaleString("en-US") : n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })); }
@@ -36,13 +37,13 @@
     if (!row && rows.length) row = rows[0];
     if (row && asOf) {
       out.push(tileHtml(BOARD + "/#moving", "This week's file", pct(row.change_pct), (row.change_pct || 0) >= 0 ? "up" : "down", "",
-        row.name + " " + row.tier, sentence(row.window_label) + " " + row.sales + " sold records, " + row.flagged + " kept out.", "130point · " + fmtDate(asOf)));
+        row.name + " " + row.tier, sentence(row.window_label) + (row.sales != null ? " " + row.sales + " sold records" + (row.flagged != null ? ", " + row.flagged + " kept out." : ".") : ""), "Mission Control · " + fmtDate(asOf)));
     } else {
       out.push(tileHtml(BOARD + "/#moving", "This week's file", "—", "", "", "Every sale checked before it counts.", "", "board.jacknbauhs.com"));
     }
     var head = (f.flags && f.flags.headline) || {}, feed = d.flags || {}, fh = feed.headline || {};
     if (head.value != null && asOf) {
-      out.push(tileHtml(BOARD + "/#flags", "What got caught", String(head.value), "flag", "of " + head.of, sentence(head.label), "Each one is labeled on the board with the reason.", "130point · " + fmtDate(asOf)));
+      out.push(tileHtml(BOARD + "/#flags", "What got caught", String(head.value), "flag", "of " + head.of, sentence(head.label), "Each one is labeled on the board with the reason.", "Mission Control · " + fmtDate(asOf)));
     } else if (fh.value != null && !feed.pending) {
       out.push(tileHtml(BOARD + "/#flags", "What got caught", pct(fh.value).replace("+", ""), "flag", "", sentence(fh.label || "of sold dollar volume flagged"), "Suspect pumps, washes and data errors, out before the math.", "Mission Control · " + fmtDate(feed.as_of)));
     } else {
@@ -60,11 +61,11 @@
     } else {
       out.push(tileHtml(BOARD + "/#calls", "Calls on the record", "0", "", "calls", "The first call goes up the day it goes public.", "Misses stay up.", "board.jacknbauhs.com"));
     }
-    var dr = d.drops || {}, dAs = (dr.as_of || new Date().toISOString()).slice(0, 10);
+    var dr = d.drops || {}, dAs = today();
     var up = (dr.items || []).filter(function (i) { return String(i.date || "").slice(0, 10) >= dAs; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     if (up.length) {
       var nd = up[0], when = nd.date_precision === "month" ? monthName(nd.date) : fmtDate(nd.date);
-      out.push(tileHtml(BOARD + "/#drops", "Next drop", when, "accent", "", nd.name, (nd.game ? nd.game + ". " : "") + (nd.detail || ""), "Checked " + fmtDate(dAs)));
+      out.push(tileHtml(BOARD + "/#drops", "Next drop", when, "accent", "", nd.name, (nd.game ? nd.game + ". " : "") + (nd.detail || ""), "Checked " + fmtDate(dr.as_of || dAs)));
     } else {
       out.push(tileHtml(BOARD + "/#drops", "Next drop", "—", "accent", "", "Nothing dated on the calendar right now.", "", "board.jacknbauhs.com"));
     }
@@ -94,7 +95,7 @@
       var nxt = open.length ? open.map(function (c) { return c.check_date; }).sort()[0] : null;
       items.push('<span class="warn">' + calls.length + (calls.length === 1 ? " call" : " calls") + "</span> on the record" + (nxt ? " · check " + esc(fmtDate(nxt)) : ""));
     }
-    var dr = d.drops || {}, dAs = (dr.as_of || new Date().toISOString()).slice(0, 10);
+    var dr = d.drops || {}, dAs = today();
     (dr.items || []).filter(function (i) { return String(i.date || "").slice(0, 10) >= dAs; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).slice(0, 4).forEach(function (i) {
       items.push('<span class="accent">' + esc(i.date_precision === "month" ? monthName(i.date) : fmtDate(i.date)) + "</span> " + esc(i.name));
     });
@@ -174,6 +175,21 @@
     if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { var was = running; running = e[0].isIntersecting; if (running && !was && !reduced) requestAnimationFrame(frame); }).observe(canvas);
     requestAnimationFrame(frame);
   }
+
+  /* ---------- silent loops: play only on screen, never under reduced motion, one button stops them all ---------- */
+  (function () {
+    var vids = [].slice.call(document.querySelectorAll("video[data-loop]")), btn = document.querySelector("[data-motion-toggle]");
+    if (!vids.length) return;
+    var stopped = reduced, seen = [];
+    function sync(v) { if (!stopped && seen.indexOf(v) > -1) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }
+    function label() { if (btn) { btn.textContent = stopped ? "Play motion" : "Pause motion"; btn.setAttribute("aria-pressed", String(stopped)); } }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var i = seen.indexOf(e.target); if (e.isIntersecting && i < 0) seen.push(e.target); if (!e.isIntersecting && i > -1) seen.splice(i, 1); sync(e.target); }); }, { threshold: 0.2 });
+      vids.forEach(function (v) { io.observe(v); });
+    }
+    if (btn) btn.addEventListener("click", function () { stopped = !stopped; label(); vids.forEach(sync); });
+    label();
+  })();
 
   /* ---------- go ---------- */
   var tilesEls = document.querySelectorAll("[data-board-tiles]");

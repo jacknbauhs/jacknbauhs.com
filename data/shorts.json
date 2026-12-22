@@ -1,0 +1,12 @@
+{
+  "note": "The shorts wall on the home page. Each entry is a muted loop plus a poster in assets/clips/, cut from the finished export. hero is the two columns at the top, all from City Life.",
+  "hero": ["city-life-1", "city-life-3"],
+  "wall": [
+    {"clip": "just-a-water", "title": "Just a water, please", "place": "The corner store"},
+    {"clip": "lights-out", "title": "Lights out", "place": "The hibachi table"},
+    {"clip": "low-maintenance", "title": "Low maintenance", "place": "The plant shop"},
+    {"clip": "loose-screws", "title": "Loose screws", "place": "The repair bench"},
+    {"clip": "no-retakes", "title": "No retakes", "place": "The license office"},
+    {"clip": "midnight-grill", "title": "Midnight grill", "place": "The night kitchen"}
+  ]
+}
