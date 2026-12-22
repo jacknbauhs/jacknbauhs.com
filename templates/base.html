@@ -37,23 +37,13 @@
 {% block main %}{% endblock %}
 </main>
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div>
-      <a class="brand" href="{{ base }}/"><img class="mark" src="{{ base }}/assets/img/logo-helmet.png" width="34" height="31" alt=""><span class="wordmark">{{ site.wordmark }}</span></a>
-      <p class="fineprint">{{ site.fineprint }}</p>
-    </div>
-    <nav aria-label="Footer">
-      {% for item in site.nav %}<a href="{{ item.href if item.href.startswith('http') else base ~ item.href }}">{{ item.label }}</a>{% endfor %}
-    </nav>
-    <div class="footer-links">
-      <span class="kicker">Astronaut Time</span>
+  <div class="wrap footer-row">
+    <nav class="footer-links" aria-label="Astronaut Time channels">
       {% for c in links.channels if c.url %}<a href="{{ c.url }}" rel="me">{{ c.name }}</a>{% endfor %}
-      <span class="kicker">Jack</span>
-      {% for c in links.personal %}<a href="{{ c.url }}" rel="me">{{ c.name }}</a>{% endfor %}
-      <a href="mailto:{{ links.email }}">{{ links.email }}</a>
-    </div>
+    </nav>
+    <a href="mailto:{{ links.email }}">{{ links.email }}</a>
   </div>
-  <div class="wrap footer-bottom"><span class="mono">© {{ year }} jacknbauhs LLC · Built on <a href="{{ site.board }}">Mission Control</a> · Updated {{ build_date }}</span></div>
+  <div class="wrap footer-bottom"><span class="mono">© {{ year }} jacknbauhs LLC · {{ site.fineprint }}</span></div>
 </footer>
 <script src="{{ base }}/assets/site.js?v={{ build_date }}" defer></script>
 </body>

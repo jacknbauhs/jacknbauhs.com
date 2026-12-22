@@ -5,8 +5,7 @@
     <h1 id="hero-h">Everyone in this city works nights.</h1>
     <p class="lede">Your favorite characters brought to life.</p>
     <div class="actions">
-      <a class="btn" href="#shorts">See the shorts</a>
-      {% for c in links.channels if c.name == "TikTok" %}<a class="btn btn-ghost" href="{{ c.url }}">Watch on TikTok</a>{% endfor %}
+      {% for c in links.channels if c.name == "TikTok" %}<a class="btn" href="{{ c.url }}">Watch on TikTok</a>{% endfor %}
     </div>
   </div>
   <div class="show-reel" aria-hidden="true">
@@ -18,47 +17,26 @@
 <section class="wall-section" id="shorts" aria-labelledby="shorts-h">
   <div class="wall-head">
     <h2 id="shorts-h">Six shifts</h2>
-    <p>One character, one job, one thing goes wrong. Sound is on over at the channels.</p>
   </div>
   <ul class="wall">
-    {% for s in shorts.wall %}<li><video data-loop muted loop playsinline preload="none" poster="{{ base }}/assets/clips/{{ s.clip }}.jpg" src="{{ base }}/assets/clips/{{ s.clip }}.mp4" aria-label="{{ s.title }}, silent preview"></video><h3>{{ s.title }}</h3><p>{{ s.place }}</p></li>{% endfor %}
+    {% for s in shorts.wall %}<li><video data-loop muted loop playsinline preload="none" poster="{{ base }}/assets/clips/{{ s.clip }}.jpg" src="{{ base }}/assets/clips/{{ s.clip }}.mp4" aria-label="{{ s.title }}, silent preview"></video><h3>{{ s.title }}</h3></li>{% endfor %}
   </ul>
 </section>
 
 <section class="board-band" id="moving" aria-labelledby="moving-h">
-  <div class="wrap">
-    <div class="section-head">
-      <div><h2 id="moving-h">Mission Control keeps the numbers honest</h2>
-      <p class="lede">The market board behind Astronaut Time. Every sale is checked before it counts.</p></div>
-      <a class="more" href="{{ site.board }}">Open the board <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="movers" data-movers hidden>
-      <div class="movers-head"><h3 class="px">Biggest movers of the week</h3>
-        <div class="movers-nav"><button type="button" class="movers-play" data-play hidden></button><button type="button" data-prev aria-label="Previous slide">&larr;</button><button type="button" data-next aria-label="Next slide">&rarr;</button></div></div>
-      <ul class="movers-track" data-track tabindex="0" aria-label="Weekly movers, swipe or scroll"></ul>
-      <p class="note mono">TCGplayer market prices. Unconfirmed moves have no checked sale behind them. Not a recommendation to buy.</p>
-    </div>
-    {% include "_tiles.html" %}
-    <p class="note mono" data-board-updated>{{ site.board_refresh_note }}</p>
+  <div class="wrap movers" data-movers hidden>
+    <div class="movers-head"><h2 id="moving-h">Biggest movers</h2>
+      <div class="movers-nav"><button type="button" class="movers-play" data-play hidden></button><button type="button" data-prev aria-label="Previous slide">&larr;</button><button type="button" data-next aria-label="Next slide">&rarr;</button></div></div>
+    <ul class="movers-track" data-track tabindex="0" aria-label="Weekly movers, swipe or scroll"></ul>
+    <a class="btn btn-ghost" href="{{ site.board }}">Open Mission Control</a>
   </div>
 </section>
-<div class="ticker" data-ticker aria-label="Market strip">
-  <div class="ticker-track"><span class="ticker-item muted">Loading the board…</span></div>
-</div>
 
 <section class="film-band" aria-labelledby="film-h">
   <img src="{{ base }}/assets/img/nepal-beyond.jpg" alt="" loading="lazy">
   <div class="film-copy">
     <h2 id="film-h">Before the characters, documentaries.</h2>
-    <p>Seven projects and twenty-one films: documentary, narrative, commercial and VR. Nepal Beyond was executive produced by Jeremy Irons and narrated by Peter Coyote.</p>
     <a class="btn btn-ghost" href="{{ base }}/film/">See the film work</a>
   </div>
 </section>
-
-<nav class="doors" aria-label="More from Jack">
-  <a href="{{ base }}/astronaut-time/"><b>Astronaut Time</b><span>The shows, the schedule and the channels</span></a>
-  <a href="{{ base }}/sales/"><b>Sales &amp; Strategy</b><span>Enterprise sales at Docusign</span></a>
-  <a href="{{ base }}/about/"><b>About Jack</b><span>Chicago-born, Chapman-trained</span></a>
-  <a href="{{ base }}/contact/"><b>Get in touch</b><span>Film, sales or the board. One inbox.</span></a>
-</nav>
 {% endblock %}

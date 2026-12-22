@@ -450,3 +450,20 @@ h2, .movers-head h3 { color: var(--text); text-shadow: -2px 0 var(--frame), 2px 
   .show-hero { background-size: 100% 40px, auto; }
   .page-hero h1, .show-copy h1 { text-shadow: -2px 0 var(--ink), 2px 0 var(--ink), 0 -2px var(--ink), 0 2px var(--ink), -2px -2px var(--ink), 2px 2px var(--ink), -2px 2px var(--ink), 2px -2px var(--ink), 5px 5px var(--ink); }
 }
+
+/* Less clutter: one heading per section, one row in the footer. */
+.footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.footer-row .footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.site-footer { padding: 32px 0 24px; }
+.footer-bottom { margin-top: 24px; }
+.board-band:has(.movers[hidden]) { padding: 0; min-height: 1px; } /* keep a pixel: site.js loads the slides when this comes into view */
+.board-band .movers { margin-bottom: 0; }
+.board-band .movers-head h2 { font-size: clamp(34px, 4.6vw, 64px); }
+.board-band .movers > .btn { margin-top: 24px; }
+.film-copy h2 { margin-bottom: 24px; }
+.page-home .film-band { min-height: min(640px, 76vh); }
+@media (max-width: 820px) {
+  body:not(.page-film) .page-hero .wrap::after { display: none; }
+  .page-film .page-hero:not(:has(.kicker)) .wrap::after { display: none; }
+}
+@media (max-width: 560px) { .board-band .movers-head { flex-wrap: wrap; } }
