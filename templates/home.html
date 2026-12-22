@@ -3,7 +3,7 @@
 <section class="show-hero" aria-labelledby="hero-h">
   <div class="show-copy">
     <h1 id="hero-h">Everyone in this city works nights.</h1>
-    <p class="lede">Short films about creatures with jobs, made in Chicago by Jack Bauhs for Astronaut Time. Built with Blender, After Effects and generative video.</p>
+    <p class="lede">Short films where your favorite characters have jobs, made in Chicago by Jack Bauhs for Astronaut Time. Built with Blender, After Effects and generative video.</p>
     <div class="actions">
       <a class="btn" href="#shorts">See the shorts</a>
       {% for c in links.channels if c.name == "TikTok" %}<a class="btn btn-ghost" href="{{ c.url }}">Watch on TikTok</a>{% endfor %}
@@ -18,7 +18,7 @@
 <section class="wall-section" id="shorts" aria-labelledby="shorts-h">
   <div class="wall-head">
     <h2 id="shorts-h">Six shifts</h2>
-    <p>One creature, one job, one thing goes wrong. Sound is on over at the channels.</p>
+    <p>One character, one job, one thing goes wrong. Sound is on over at the channels.</p>
   </div>
   <ul class="wall">
     {% for s in shorts.wall %}<li><video data-loop muted loop playsinline preload="none" poster="{{ base }}/assets/clips/{{ s.clip }}.jpg" src="{{ base }}/assets/clips/{{ s.clip }}.mp4" aria-label="{{ s.title }}, silent preview"></video><h3>{{ s.title }}</h3><p>{{ s.place }}</p></li>{% endfor %}
@@ -49,7 +49,7 @@
 <section class="film-band" aria-labelledby="film-h">
   <img src="{{ base }}/assets/img/nepal-beyond.jpg" alt="" loading="lazy">
   <div class="film-copy">
-    <h2 id="film-h">Before the creatures, documentaries.</h2>
+    <h2 id="film-h">Before the characters, documentaries.</h2>
     <p>Seven projects and twenty-one films: documentary, narrative, commercial and VR. Nepal Beyond was executive produced by Jeremy Irons and narrated by Peter Coyote.</p>
     <a class="btn btn-ghost" href="{{ base }}/film/">See the film work</a>
   </div>
