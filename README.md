@@ -28,7 +28,7 @@ Run it locally: `pip install jinja2 markdown pillow`, then `python tools/build.p
 
 The domain is registered at Squarespace separately from the website plan, and Google bills Workspace directly. The prepared change is the `domain-switch` branch; its last commit adds `CNAME`.
 
-1. Settings, Pages: custom domain `www.jacknbauhs.com`. The site deploys from GitHub Actions, so this setting is what counts; the `CNAME` file only tells the build to drop the preview path.
+1. Settings, Pages: custom domain `jacknbauhs.com` (not www: Squarespace permanently redirected www to it, so past visitors would loop). The site deploys from GitHub Actions, so this setting is what counts; the `CNAME` file only tells the build to drop the preview path.
 2. Merge `domain-switch` into `main`.
 3. Squarespace DNS: delete the Squarespace Defaults preset, then add `www` CNAME `jacknbauhs.github.io` and four apex `@` A records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. Leave every MX, TXT (SPF, DKIM) and the `board` CNAME alone.
 4. Settings, Pages: Enforce HTTPS once the certificate is issued.
