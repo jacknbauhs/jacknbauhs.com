@@ -466,3 +466,20 @@ h2, .movers-head h3 { color: var(--text); text-shadow: -2px 0 var(--frame), 2px 
   .page-film .page-hero:not(:has(.kicker)) .wrap::after { display: none; }
 }
 @media (max-width: 560px) { .board-band .movers-head { flex-wrap: wrap; } }
+
+/* Contact and Sell Your Collection forms (post to Mission Control, which pings Jack on Telegram) */
+.form-wrap { max-width: 720px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+.form select { font: inherit; font-family: var(--font); color: var(--text); background: var(--surface); border: 2px solid var(--frame); border-radius: 4px; padding: 12px 14px; }
+.form input[type=file] { padding: 10px; }
+.form fieldset { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+@media (max-width: 640px) { .form fieldset { grid-template-columns: 1fr; } }
+.form legend { font-size: 13px; color: var(--muted); font-family: var(--mono); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+.form label.check { display: flex; align-items: flex-start; gap: 10px; font-family: var(--font); text-transform: none; letter-spacing: 0; font-size: 15px; color: var(--text-2); }
+.form label.check input { width: 20px; height: 20px; margin: 1px 0 0; padding: 0; accent-color: var(--accent); flex: none; }
+.form [aria-invalid=true] { border-color: var(--down, #F87171) !important; }
+.form .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status:empty { display: none; }
+.form-status.ok { color: var(--up, #34D399); }
+.form-status.err { color: var(--down, #F87171); }

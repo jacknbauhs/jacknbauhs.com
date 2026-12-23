@@ -8,16 +8,21 @@
 </section>
 <section class="section" aria-label="Links and form">
   <div class="wrap">
-    {% if links.formspree_id %}
-    <form class="form" action="https://formspree.io/f/{{ links.formspree_id }}" method="POST">
-      <label>Name <input type="text" name="name" required autocomplete="name"></label>
-      <label>Email <input type="email" name="email" required autocomplete="email"></label>
+    <form class="form form-wrap" data-site-form="contact" action="{{ links.form_endpoint }}" method="POST" enctype="multipart/form-data" novalidate>
+      <div class="form-row">
+        <label>Name <input type="text" name="name" required autocomplete="name"></label>
+        <label>Email <input type="email" name="email" required autocomplete="email"></label>
+      </div>
+      <label>About <select name="topic"><option>Astronaut Time</option><option>Film &amp; directing</option><option>Collaboration</option><option>Something else</option></select></label>
       <label>Message <textarea name="message" rows="6" required></textarea></label>
+      <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <input type="hidden" name="form" value="contact">
       <button class="btn" type="submit">Send</button>
+      <p class="note form-status" role="status" aria-live="polite"></p>
     </form>
-    {% endif %}
     <p class="kicker">Follow Jack</p>
     <div class="button-row">{% for c in links.personal %}<a class="btn btn-ghost" href="{{ c.url }}">{{ c.name }}</a>{% endfor %}</div>
   </div>
 </section>
+<script src="{{ base }}/assets/forms.js?v={{ build_date }}" defer></script>
 {% endblock %}

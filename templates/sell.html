@@ -4,7 +4,7 @@
   <div class="wrap">
     <h1 id="h">Sell your Pokémon collection</h1>
     <p class="lede">Send a few photos. We look up what your cards have actually sold for, and if we make a deal, you are paid the same day. Chicago area.</p>
-    <div class="button-row" style="margin-top:22px"><a class="btn" href="mailto:{{ links.email }}?subject=Selling%20my%20collection&amp;body=Name%3A%0APhone%3A%0ACity%3A%0AWhat%20do%20you%20have%3F%0A%0A(Attach%20a%20few%20photos.)">Email your photos</a></div>
+    <div class="button-row" style="margin-top:22px"><a class="btn" href="#offer">Get an offer</a><a class="btn btn-ghost" href="mailto:{{ links.email }}?subject=Selling%20my%20collection&amp;body=Name%3A%0APhone%3A%0ACity%3A%0AWhat%20do%20you%20have%3F%0A%0A(Attach%20a%20few%20photos.)">Or email your photos</a></div>
   </div>
 </section>
 <section class="section" aria-labelledby="how-h">
@@ -19,4 +19,34 @@
     <p class="note" style="margin-top:18px">We may decline any collection, and you may decline any offer.</p>
   </div>
 </section>
+<section class="section" id="offer" aria-labelledby="offer-h">
+  <div class="wrap form-wrap">
+    <div class="section-head"><h2 id="offer-h">Get an offer</h2></div>
+    <form class="form" data-site-form="sell" action="{{ links.form_endpoint }}" method="POST" enctype="multipart/form-data" novalidate>
+      <div class="form-row">
+        <label>Name <input type="text" name="name" required autocomplete="name"></label>
+        <label>Email <input type="email" name="email" required autocomplete="email"></label>
+      </div>
+      <div class="form-row">
+        <label>Phone (optional) <input type="tel" name="phone" autocomplete="tel"></label>
+        <label>Where in Chicagoland? <input type="text" name="area" required placeholder="Town or neighborhood"></label>
+      </div>
+      <fieldset><legend>What do you have?</legend>
+        <label class="check"><input type="checkbox" name="kind" value="Binders / old collection"> Binders / old collection</label>
+        <label class="check"><input type="checkbox" name="kind" value="Singles"> Singles</label>
+        <label class="check"><input type="checkbox" name="kind" value="Graded cards"> Graded cards</label>
+        <label class="check"><input type="checkbox" name="kind" value="Sealed product"> Sealed product</label>
+      </fieldset>
+      <label>Rough count <input type="text" name="count" placeholder="e.g. 3 binders, 40 graded, 12 booster boxes"></label>
+      <label>Photos (up to 10) <input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple></label>
+      <label>Anything else? <textarea name="message" rows="4" placeholder="Sets, standout cards, condition, an asking price if you have one"></textarea></label>
+      <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" name="confirm" value="yes" required> I'm 18 or older and I own these cards.</label>
+      <input type="hidden" name="form" value="sell">
+      <button class="btn" type="submit">Send</button>
+      <p class="note form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<script src="{{ base }}/assets/forms.js?v={{ build_date }}" defer></script>
 {% endblock %}
