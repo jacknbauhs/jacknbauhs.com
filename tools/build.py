@@ -61,7 +61,7 @@ def main():
     common = {
         "site": site, "links": links, "shows": shows, "film": film, "shorts": shorts, "img": img, "stills": stills,
         "base": base, "build_date": build_date, "year": dt.date.today().year,
-        "site_js": json.dumps({"board": site["board"], "base": base}),
+        "site_js": json.dumps({"board": site["board"], "base": base, "email": links["email"]}),
     }
 
     def page(template: str, path: str, key: str, title: str, description: str, **extra):

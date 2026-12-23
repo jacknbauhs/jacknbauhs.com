@@ -1,6 +1,6 @@
 {
   "email": "jack@jacknbauhs.com",
-  "formspree_id": "",
+  "form_endpoint": "https://mission-control-production-35ea.up.railway.app/forms/submit",
   "channels": [
     {"name": "YouTube", "handle": "Astronaut Time", "url": "https://www.youtube.com/@astronaut_time_tcg"},
     {"name": "TikTok", "handle": "@astronaut.time", "url": "https://www.tiktok.com/@astronaut.time"},
