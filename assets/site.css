@@ -572,3 +572,23 @@ a.slot { color: inherit; text-decoration: none; }
 @media (max-width: 600px) { .film-tile, .film-tile:nth-child(n) { grid-column: span 6; aspect-ratio: 16 / 10; } .film-cap .line { display: -webkit-box; } .film-num { font-size: 32px; } }
 @media (prefers-reduced-motion: reduce) { .film-tile, .film-tile img { transition: none; } .film-tile:hover, .film-tile:hover img { transform: none; } }
 @media (min-width: 601px) and (max-width: 1000px) { .film-tile:last-child:nth-child(odd) { grid-column: span 6; aspect-ratio: 21 / 9; } }
+
+/* About: portrait beside a larger bio, the credits as a wall, the three jobs as doors */
+.bio { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.bio-side { position: sticky; top: 96px; }
+.bio-side .portrait-frame { box-shadow: 8px 8px 0 var(--ink); }
+.bio .prose { color: var(--text-2); font-size: 18px; line-height: 1.65; max-width: 38em; }
+.bio .prose p + p { margin-top: 18px; }
+.bio .prose p:first-child { font-size: clamp(22px, 2.3vw, 30px); line-height: 1.35; letter-spacing: -0.015em; color: var(--text); }
+.bio-k { margin: 40px 0 14px; }
+.credits-wall { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.credits-wall li { font-size: clamp(16px, 1.5vw, 20px); font-weight: 600; letter-spacing: -0.01em; color: var(--text); padding: 10px 16px; background: var(--surface); border: 2px solid var(--frame); border-radius: 4px; box-shadow: 3px 3px 0 var(--ink); }
+.roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.role { display: flex; flex-direction: column; padding: 24px 24px 22px; min-height: 230px; color: var(--text); background: var(--surface); border: 2px solid var(--frame); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--ink); transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+.role:hover { text-decoration: none; transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); border-color: var(--accent-text); }
+.role-num { font-family: var(--pixel); font-size: 56px; line-height: 0.8; color: var(--cream); text-shadow: -2px 0 var(--ink), 2px 0 var(--ink), 0 -2px var(--ink), 0 2px var(--ink), 5px 5px 0 var(--ink); margin-bottom: 22px; }
+.role strong { font-size: clamp(22px, 2.1vw, 28px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.role .line { margin-top: 10px; color: var(--text-2); font-size: 16px; line-height: 1.45; }
+.role-go { margin-top: auto; padding-top: 20px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); }
+@media (max-width: 900px) { .bio { grid-template-columns: 1fr; } .bio-side { position: static; max-width: 420px; } .roles { grid-template-columns: 1fr; } .role { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .role { transition: none; } .role:hover { transform: none; } }

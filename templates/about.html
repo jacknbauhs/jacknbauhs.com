@@ -6,15 +6,27 @@
   </div>
 </section>
 <section class="section" aria-label="Biography">
-  <div class="wrap two-col about">
-    <div class="prose">{{ about_html|safe }}</div>
-    <aside>
+  <div class="wrap bio">
+    <aside class="bio-side">
       <div class="portrait-frame">{% if img.about %}<img src="{{ base }}/assets/img/about.jpg" alt="Jack Bauhs" loading="lazy">{% else %}<div class="poster-placeholder"></div>{% endif %}</div>
-      <div class="button-row">
-        <a class="btn btn-ghost" href="{{ base }}/film/">The film work</a>
-        <a class="btn btn-ghost" href="{{ base }}/sales/">Sales &amp; Strategy</a>
-      </div>
     </aside>
+    <div class="bio-main">
+      <div class="prose">{{ about_html|safe }}</div>
+      {% if site.worked_with %}
+      <p class="kicker bio-k">Worked with</p>
+      <ul class="credits-wall">{% for n in site.worked_with %}<li>{{ n }}</li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+  </div>
+</section>
+<section class="section" aria-labelledby="roles-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="roles-h">Three jobs</h2></div>
+    <div class="roles">
+      <a class="role" href="{{ base }}/film/"><span class="role-num" aria-hidden="true">01</span><strong>Director</strong><span class="line">Seven projects, twenty-one films.</span><span class="role-go">The film work &rarr;</span></a>
+      <a class="role" href="{{ base }}/sales/"><span class="role-num" aria-hidden="true">02</span><strong>Sales strategist</strong><span class="line">Enterprise sales by day. Market data by night.</span><span class="role-go">Sales &amp; Strategy &rarr;</span></a>
+      <a class="role" href="{{ base }}/astronaut-time/"><span class="role-num" aria-hidden="true">03</span><strong>Founder</strong><span class="line">Astronaut Time: Pokémon market media, built on real data.</span><span class="role-go">Astronaut Time &rarr;</span></a>
+    </div>
   </div>
 </section>
 {% endblock %}

@@ -15,5 +15,6 @@
     {"label": "About", "href": "/about/", "key": "about"},
     {"label": "Contact", "href": "/contact/", "key": "contact"}
   ],
+  "worked_with": ["Kylie Jenner", "Jeremy Irons", "Wasserman Agency", "Playboi Carti", "Polo G", "Yung Gravy", "ESPN", "Disney", "Netflix", "Amazon", "Paramount Plus", "the Red Cross"],
   "fineprint": "Every number carries its source and its date. Nothing here is a recommendation to buy."
 }
