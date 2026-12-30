@@ -349,6 +349,7 @@
       if (wrap && track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) { track.scrollTo({ left: 0, behavior: "smooth" }); return; }
       track.scrollBy({ left: dir * (li.offsetWidth + 14), behavior: reduced ? "auto" : "smooth" });
     }
+    track.addEventListener("error", function (e) { var t = e.target; if (t && t.tagName === "IMG" && !t.classList.contains("noart") && t.closest(".mv")) { t.classList.add("noart"); t.src = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="; } }, true); /* a card picture TCGplayer won't serve */
     box.querySelector("[data-prev]").addEventListener("click", function () { stop(); move(-1); });
     box.querySelector("[data-next]").addEventListener("click", function () { stop(); move(1); });
 
