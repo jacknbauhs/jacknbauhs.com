@@ -12,10 +12,10 @@
     "check": "Every verdict is dated and checked 30 days later, in public."
   },
   "shows": [
-    {"key": "open-or-sealed", "name": "Open or Sealed", "cadence": "Tuesday", "line": "One product, one verdict: open it or keep it.", "where": "YouTube, TikTok, the board"},
-    {"key": "market-radar", "name": "Market Radar", "cadence": "Thursday", "line": "What's moving, with the fake sales taken out.", "where": "YouTube, Instagram, X"},
-    {"key": "sell-side", "name": "The Sell Side", "cadence": "Saturday", "line": "What sold, for how much, and what didn't.", "where": "TikTok, Instagram"},
-    {"key": "live", "name": "Open or Sealed Live", "cadence": "Monthly", "line": "Chat votes, then the box opens.", "where": "Whatnot, TikTok Live"},
+    {"key": "open-or-sealed", "name": "Tear or Keep Tuesday", "cadence": "Tuesday", "line": "One product, one verdict: open it or keep it.", "where": "YouTube, TikTok, the board"},
+    {"key": "market-radar", "name": "Ticker Thursday", "cadence": "Thursday", "line": "What's moving, with the fake sales taken out.", "where": "YouTube, Instagram, X"},
+    {"key": "sell-side", "name": "Sold Saturday", "cadence": "Saturday", "line": "What sold, for how much, and what didn't.", "where": "TikTok, Instagram"},
+    {"key": "live", "name": "Tear or Keep Live", "cadence": "Monthly", "line": "Chat votes, then the box opens.", "where": "Whatnot, TikTok Live"},
     {"key": "the-file", "name": "The File", "cadence": "Monthly", "line": "One card and the story behind it.", "where": "YouTube"}
   ],
   "partners": {
