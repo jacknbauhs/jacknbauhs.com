@@ -2,7 +2,9 @@
 {% block main %}
 <section class="page-hero" aria-labelledby="h">
   <div class="wrap">
+    <p class="kicker">Film</p>
     <h1 id="h">Seven projects, twenty-one films.</h1>
+    <p class="lede">Documentary, narrative and commercial work, 2017 to 2021.</p>
   </div>
 </section>
 
@@ -18,12 +20,16 @@
 <section class="section" id="projects" aria-labelledby="projects-h">
   <div class="wrap">
     <div class="section-head"><h2 id="projects-h">Projects</h2></div>
-    <div class="film-grid">
+    <div class="film-wall">
       {% for p in film.projects %}
-      <a class="film-card" href="{{ base }}/film/{{ p.slug }}/">
-        <div class="poster-frame">{% if p.has_poster %}<img src="{{ base }}/assets/img/{{ p.poster }}" alt="" loading="lazy">{% else %}<div class="poster-placeholder"></div>{% endif %}</div>
-        <p class="kicker">{{ p.kind }} · {{ p.year }}</p>
-        <h3>{{ p.title }}</h3>
+      <a class="film-tile" href="{{ base }}/film/{{ p.slug }}/">
+        {% if p.has_poster %}<img src="{{ base }}/assets/img/{{ p.poster }}" alt="" loading="lazy">{% endif %}
+        <span class="film-num" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+        <span class="film-cap">
+          <span class="kicker">{{ p.kind }} · {{ p.year }}</span>
+          <strong>{{ p.title }}</strong>
+          <span class="line">{{ p.line }}</span>
+        </span>
       </a>
       {% endfor %}
     </div>
