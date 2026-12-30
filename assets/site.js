@@ -370,6 +370,29 @@
   })();
 
   /* ---------- go ---------- */
+  /* ---------- the lineup: which show is next, and what's moving for Market Radar ---------- */
+  (function () {
+    var slots = [].slice.call(document.querySelectorAll("[data-slot-day]")); if (!slots.length) return;
+    var now = new Date().getDay(), best = null, gap = 8;
+    slots.forEach(function (s) { var g = (+s.getAttribute("data-slot-day") - now + 7) % 7; if (g < gap) { gap = g; best = s; } });
+    if (best) {
+      best.classList.add("is-next");
+      var b = best.querySelector("[data-slot-badge]");
+      if (b) { b.textContent = gap === 0 ? "Today" : gap === 1 ? "Tomorrow" : "Next up"; b.hidden = false; }
+    }
+    var radar = document.querySelector("[data-radar]"); if (!radar) return;
+    load("movers").then(function (m) {
+      var items = ((m || {}).items || []).filter(function (i) { return i.id && i.change_pct != null; })
+        .sort(function (a, c) { return Math.abs(c.change_pct) - Math.abs(a.change_pct); }).slice(0, 3);
+      if (!items.length) return;
+      radar.innerHTML = '<span class="k">On the board now</span><ul>' + items.map(function (i) {
+        return '<li><img src="https://tcgplayer-cdn.tcgplayer.com/product/' + encodeURIComponent(i.id) + '_in_200x200.jpg" alt="" loading="lazy" width="30" height="42">' +
+          '<span class="n">' + esc(i.name) + '</span><span class="p ' + (i.change_pct >= 0 ? "up" : "down") + '">' + pct(i.change_pct, 1) + "</span></li>";
+      }).join("") + '</ul><p class="src">' + esc(items[0].window_label || "7d") + " change in TCGplayer market price, via tcgcsv.com · " + esc(fmtDate(m.as_of)) + "</p>";
+      radar.hidden = false;
+    });
+  })();
+
   var tilesEls = document.querySelectorAll("[data-board-tiles]");
   var tickerEl = document.querySelector("[data-ticker]");
   var verdictEls = document.querySelectorAll("[data-verdicts]");
