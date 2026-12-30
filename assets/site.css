@@ -542,3 +542,14 @@ a.slot { color: inherit; text-decoration: none; }
 @media (max-width: 1000px) { .slots-compact .slot-top { flex-basis: 34%; } }
 @media (max-width: 600px) { .slots-compact .slot { flex-direction: row; } .slots-compact .slot-top { flex: 0 0 38%; min-height: 104px; flex-direction: column; align-items: flex-start; border-bottom: 0; border-right: 2px solid var(--frame); } .slots-compact .slot-badge { margin-bottom: auto; } .lineup-band .section-head { flex-direction: row; align-items: center; } }
 .mv img.noart { background: var(--surface-2); }
+
+/* Home hero, left side: the city at night under the headline, a moon over it */
+.page-home .show-hero { background: var(--sky); }
+.page-home .show-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 44%; z-index: 0; pointer-events: none; background: url("img/city.svg") left bottom / auto 100% repeat-x; image-rendering: pixelated; }
+.page-home .show-copy { align-self: stretch; display: flex; flex-direction: column; justify-content: flex-start; padding-top: clamp(40px, 9vh, 96px); padding-bottom: 0; padding-right: clamp(16px, 2vw, 32px); }
+.page-home .show-copy::after { content: ""; position: absolute; right: 9%; top: clamp(28px, 6vh, 64px); width: clamp(48px, 5vw, 80px); aspect-ratio: 1; background: url("img/moon.svg") center / contain no-repeat; image-rendering: pixelated; filter: drop-shadow(0 0 18px rgba(251, 231, 166, 0.35)); z-index: -1; }
+.page-home .show-copy .kicker { position: relative; padding-left: 38px; font-size: 14px; line-height: 30px; letter-spacing: 0.18em; margin-bottom: 16px; text-shadow: 0 2px 0 var(--ink); }
+.page-home .show-copy .kicker::before { content: ""; position: absolute; left: 0; top: 0; width: 26px; height: 30px; background: url("img/hourglass.svg") center / contain no-repeat; image-rendering: pixelated; filter: drop-shadow(0 0 10px rgba(222, 175, 109, 0.45)); }
+.page-home .show-copy h1 { font-size: clamp(40px, 5vw, 78px); }
+.page-home .show-copy .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 820px) { .page-home .show-hero::after { height: 120px; } .page-home .show-copy { padding: 28px var(--gutter) 190px; } .page-home .show-copy::after { display: none; } .page-home .motion-toggle { bottom: 132px; } }
