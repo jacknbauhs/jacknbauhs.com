@@ -23,6 +23,30 @@
   </ul>
 </section>
 
+<section class="lineup-band" id="lineup" aria-labelledby="lineup-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="lineup-h">This week</h2>
+      <a class="btn btn-ghost" href="{{ base }}/astronaut-time/">See the lineup</a>
+    </div>
+    {% set days = {"Sunday": 0, "Monday": 1, "Tuesday": 2, "Wednesday": 3, "Thursday": 4, "Friday": 5, "Saturday": 6} %}
+    <div class="slots slots-compact">
+      {% for s in shows.shows if s.cadence in days %}
+      <a class="slot" href="{{ base }}/astronaut-time/#shows" data-slot-day="{{ days[s.cadence] }}">
+        <div class="slot-top">
+          <span class="slot-day">{{ s.cadence[:3] }}</span>
+          <span class="slot-badge" data-slot-badge hidden></span>
+        </div>
+        <div class="slot-body">
+          <h3>{{ s.name }}</h3>
+          <p class="line">{{ s.line }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
 <section class="board-band" id="moving" aria-labelledby="moving-h">
   <div class="wrap movers" data-movers hidden>
     <div class="movers-head"><h2 id="moving-h">Biggest movers</h2>
