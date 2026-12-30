@@ -104,14 +104,14 @@
     return items;
   }
 
-  /* ---------- verdicts (Open or Sealed) ---------- */
+  /* ---------- verdicts (Tear or Keep) ---------- */
   function buildVerdicts(v, ripEv) {
     var items = ((v || {}).items || []).filter(function (i) { return i.status !== "withdrawn"; }).sort(function (a, b) { return a.published < b.published ? 1 : -1; }).slice(0, 2);
     if (!items.length) return "";
     var byId = {}; ((ripEv || {}).products || []).forEach(function (p) { byId[p.id] = p; });
     return items.map(function (i) {
       var live = byId[i.product_id];
-      return '<article class="verdict"><div class="top"><span class="kicker" style="margin:0">Open or Sealed · #' + esc(String(i.id).replace(/^v/, "")) + '</span><span class="stamp ' + esc(i.verdict) + '">' + esc(i.verdict) + "</span></div>" +
+      return '<article class="verdict"><div class="top"><span class="kicker" style="margin:0">Tear or Keep · #' + esc(String(i.id).replace(/^v/, "")) + '</span><span class="stamp ' + esc(i.verdict) + '">' + esc(i.verdict) + "</span></div>" +
         "<h4>" + esc(i.product) + "</h4><p class=\"line\">" + esc(i.deciding_line) + "</p>" +
         '<div class="nums"><div>EV<b>' + esc(money(i.ev_cents)) + "</b></div><div>Sealed<b>" + esc(money(i.sealed_cents)) + "</b></div><div>P(hit $50+)<b>" + esc(Math.round((i.p_hit_50 || 0) * 100) + "%") + "</b></div></div>" +
         '<p class="src mono">Published ' + esc(fmtDate(i.published)) + " · checked " + esc(fmtDate(i.check_date)) + (live && live.ratio_market != null ? " · live EV ratio " + esc(Number(live.ratio_market).toFixed(2)) : "") + (i.video_url ? ' · <a href="' + esc(i.video_url) + '">watch</a>' : "") + "</p></article>";

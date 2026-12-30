@@ -1,6 +1,6 @@
 {
   "flagship": {
-    "name": "Open or Sealed",
+    "name": "Tear or Keep",
     "question": "Should you open it, or keep it sealed?",
     "lines": [
       "Pull rates and singles prices give the expected value of what's inside.",
@@ -19,7 +19,7 @@
     {"key": "the-file", "name": "The File", "cadence": "Monthly", "line": "One card and the story behind it.", "where": "YouTube"}
   ],
   "partners": {
-    "lead": "Two units, free, with a link back: the weekly Open or Sealed verdict card and the Flag Report card, as images at stable URLs, plus the JSON behind them for anyone who wants to render it themselves.",
+    "lead": "Two units, free, with a link back: the weekly Tear or Keep verdict card and the Flag Report card, as images at stable URLs, plus the JSON behind them for anyone who wants to render it themselves.",
     "image_pattern": "https://board.jacknbauhs.com/share/out/<name>.png",
     "json_pattern": "https://board.jacknbauhs.com/data/<file>.json",
     "note": "Verdicts are dated and checked 30 days later in public. Flags name the reason a sale was kept out of the math. Nothing recommends a purchase."

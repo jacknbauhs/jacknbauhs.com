@@ -16,7 +16,7 @@ Open the file on GitHub.com, click the pencil, edit, commit. The site rebuilds a
 | `data/images.json` | Every image the site uses and where it came from |
 | `data/redirects.json` | Old Squarespace paths to new pages |
 
-Latest videos live in the **board repo** (`data/videos.json` there, posters under `assets/posters/`), so the board and the site show the same row. Open or Sealed verdicts too (`data/verdicts.json` in the board repo).
+Latest videos live in the **board repo** (`data/videos.json` there, posters under `assets/posters/`), so the board and the site show the same row. Tear or Keep verdicts too (`data/verdicts.json` in the board repo).
 
 ## How it deploys
 
