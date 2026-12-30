@@ -12,7 +12,7 @@ Open the file on GitHub.com, click the pencil, edit, commit. The site rebuilds a
 | `data/film.json` | The seven film projects: title, year, line, poster, Vimeo ids + hashes, credits. Add an entry, get a page. |
 | `data/shows.json` | The Astronaut Time shows, the flagship's four lines, the partners paragraph |
 | `data/links.json` | Email, channels, where to buy, personal socials, the Formspree form id |
-| `data/site.json` | Title, description, the header tabs, the fineprint |
+| `data/site.json` | Title, description, the header tabs, the About page's "Worked with" names, the fineprint |
 | `data/images.json` | Every image the site uses and where it came from |
 | `data/redirects.json` | Old Squarespace paths to new pages |
 
