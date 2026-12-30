@@ -2,10 +2,12 @@
 {% block main %}
 <section class="show-hero" aria-labelledby="hero-h">
   <div class="show-copy">
+    <p class="kicker">Astronaut Time</p>
     <h1 id="hero-h">Everyone in this city works nights.</h1>
     <p class="lede">Your favorite characters brought to life.</p>
     <div class="actions">
       {% for c in links.channels if c.name == "TikTok" %}<a class="btn" href="{{ c.url }}">Watch on TikTok</a>{% endfor %}
+      <a class="btn btn-ghost" href="{{ base }}/astronaut-time/">See the lineup</a>
     </div>
   </div>
   <div class="show-reel" aria-hidden="true">
