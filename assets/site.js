@@ -398,7 +398,8 @@
   /* ---------- sets & releases: the source's headlines (set_news.json) and the release calendar (drops.json) ---------- */
   (function () {
     var newsEl = document.querySelector("[data-setnews]"), calEl = document.querySelector("[data-cal]");
-    if (!newsEl && !calEl) return;
+    var ndEl = document.querySelector("[data-next-drop]");
+    if (!newsEl && !calEl && !ndEl) return;
     function empty(t) { return '<li class="empty">' + esc(t) + "</li>"; }
     Promise.all([load("set_news"), load("drops")]).then(function (r) {
       var sn = r[0] || {}, dr = r[1] || {}, src = sn.source || {}, name = src.name || "the source";
@@ -410,9 +411,14 @@
         var ns = document.querySelector("[data-setnews-src]");
         if (ns) ns.textContent = items.length ? "Headlines by " + name + ", each linked to its article. Checked " + fmtDate(sn.as_of) + "." : "";
       }
+      var t = today(), up = (dr.items || []).filter(function (i) { return /^pok/i.test(i.game || "") && String(i.date || "").slice(0, 10) >= t; })
+        .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      if (ndEl && up.length) {
+        var nd = up[0];
+        ndEl.innerHTML = '<span class="nd-k mono">Next drop</span><span class="nd-when">' + esc(nd.date_precision === "month" ? monthName(nd.date) : fmtDate(nd.date)) + '</span><span class="nd-what"><strong>' + esc(nd.name) + "</strong>" + (nd.detail ? "<span>" + esc(nd.detail) + "</span>" : "") + '</span><span class="nd-go mono">Checked ' + esc(fmtDate(dr.as_of)) + " · all releases →</span>";
+        ndEl.hidden = false;
+      }
       if (calEl) {
-        var t = today(), up = (dr.items || []).filter(function (i) { return /^pok/i.test(i.game || "") && String(i.date || "").slice(0, 10) >= t; })
-          .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
         calEl.innerHTML = up.map(function (i) {
           var month = i.date_precision === "month";
           return '<li><span class="cal-when">' + esc(month ? monthName(i.date).slice(0, 3) : fmtDate(i.date)) + (month ? '<i class="mono">day not set</i>' : "") + '</span><span class="cal-what"><strong>' + esc(i.name) + "</strong>" + (i.detail ? "<span>" + esc(i.detail) + "</span>" : "") + "</span></li>";
