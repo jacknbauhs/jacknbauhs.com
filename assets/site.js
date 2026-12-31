@@ -418,7 +418,7 @@
       tickerEl.innerHTML = '<div class="ticker-track"><span class="ticker-item muted">The board is at board.jacknbauhs.com · Mission Control publishes every morning at 8:15 AM Central</span></div>';
     }
     var vh = buildVerdicts(d.verdicts, d.rip_ev);
-    verdictEls.forEach(function (el) { el.innerHTML = vh || (el.getAttribute("data-verdicts-empty") ? '<div class="empty">' + esc(el.getAttribute("data-verdicts-empty")) + "</div>" : ""); });
+    verdictEls.forEach(function (el) { el.innerHTML = vh || (el.getAttribute("data-verdicts-empty") ? '<div class="empty">' + esc(el.getAttribute("data-verdicts-empty")) + "</div>" : ""); var sec = el.closest("[data-verdicts-section]"); if (sec) sec.hidden = !vh; });
     var vids = buildVideos(d.videos);
     videosEls.forEach(function (el) { el.innerHTML = vids; var sec = el.closest("[data-videos-section]"); if (sec) sec.hidden = !vids; });
   });

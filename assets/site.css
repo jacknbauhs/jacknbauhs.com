@@ -688,3 +688,13 @@ a.contact-card:hover { text-decoration: none; transform: translate(-2px, -2px); 
 .shift .role-go { padding-top: 16px; margin-top: 0; }
 .board-now { margin: 40px 0 14px; }
 @media (max-width: 800px) { .shifts { grid-template-columns: 1fr; } .shift { min-height: 200px; } }
+
+/* Astronaut Time: how a Tear or Keep verdict is made, beside the latest verdicts (hidden until there is one) */
+.tok { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(22px, 3.4vw, 48px); align-items: start; }
+.tok .question { font-size: clamp(26px, 3vw, 38px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; max-width: 14em; }
+.tok-steps { list-style: none; margin: 26px 0 0; padding: 0; }
+.tok-steps li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); color: var(--text-2); font-size: 17px; line-height: 1.45; }
+.tok-steps .role-num { margin: 0; font-size: 40px; }
+.tok-check { margin-top: 18px; padding: 14px 18px; border: 2px solid var(--frame); border-radius: 4px; background: var(--surface); color: var(--text); font-weight: 600; }
+.tok-k { margin: 0 0 12px; }
+@media (max-width: 900px) { .tok { grid-template-columns: 1fr; } }
