@@ -114,7 +114,7 @@
       return '<article class="verdict"><div class="top"><span class="kicker" style="margin:0">Tear or Keep · #' + esc(String(i.id).replace(/^v/, "")) + '</span><span class="stamp ' + esc(i.verdict) + '">' + esc(i.verdict) + "</span></div>" +
         "<h4>" + esc(i.product) + "</h4><p class=\"line\">" + esc(i.deciding_line) + "</p>" +
         '<div class="nums"><div>EV<b>' + esc(money(i.ev_cents)) + "</b></div><div>Sealed<b>" + esc(money(i.sealed_cents)) + "</b></div><div>P(hit $50+)<b>" + esc(Math.round((i.p_hit_50 || 0) * 100) + "%") + "</b></div></div>" +
-        '<p class="src mono">Published ' + esc(fmtDate(i.published)) + " · checked " + esc(fmtDate(i.check_date)) + (live && live.ratio_market != null ? " · live EV ratio " + esc(Number(live.ratio_market).toFixed(2)) : "") + (i.video_url ? ' · <a href="' + esc(i.video_url) + '">watch</a>' : "") + "</p></article>";
+        '<p class="src mono">Published ' + esc(fmtDate(i.published)) + " · check due " + esc(fmtDate(i.check_date)) + (live && live.ratio_market != null ? " · live EV ratio " + esc(Number(live.ratio_market).toFixed(2)) : "") + (i.video_url ? ' · <a href="' + esc(i.video_url) + '">watch</a>' : "") + "</p></article>";
     }).join("");
   }
 
