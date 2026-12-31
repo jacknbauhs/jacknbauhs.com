@@ -728,3 +728,18 @@ a.contact-card:hover { text-decoration: none; transform: translate(-2px, -2px); 
   .cal-list li { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
   .cal-when { font-size: 28px; }
 }
+
+/* ---------- home: the next release, under the lineup ---------- */
+.next-drop { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 22px; align-items: center; margin-top: 18px; padding: 16px 22px; color: var(--text); background: var(--surface); border: 2px solid var(--frame); border-radius: var(--radius); transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease; }
+.next-drop[hidden] { display: none; }
+.next-drop:hover { text-decoration: none; transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); border-color: var(--accent-text); }
+.nd-k { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); }
+.nd-when { font-family: var(--pixel); font-size: 38px; line-height: 0.9; letter-spacing: 0.02em; color: var(--cream); text-transform: uppercase; white-space: nowrap; }
+.nd-what strong { display: block; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.nd-what span { display: block; margin-top: 2px; color: var(--text-3); font-size: 14px; }
+.nd-go { font-size: 12px; color: var(--muted); white-space: nowrap; }
+@media (max-width: 760px) {
+  .next-drop { grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; padding: 16px 18px; }
+  .nd-k, .nd-go { grid-column: 1 / -1; }
+  .nd-go { white-space: normal; }
+}
