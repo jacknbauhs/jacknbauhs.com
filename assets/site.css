@@ -592,3 +592,27 @@ a.slot { color: inherit; text-decoration: none; }
 .role-go { margin-top: auto; padding-top: 20px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); }
 @media (max-width: 900px) { .bio { grid-template-columns: 1fr; } .bio-side { position: static; max-width: 420px; } .roles { grid-template-columns: 1fr; } .role { min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { .role { transition: none; } .role:hover { transform: none; } }
+
+/* Contact: the form in a framed panel, the other ways to reach Jack beside it */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.contact-panel { padding: clamp(20px, 2.6vw, 36px); background: var(--surface); border: 2px solid var(--frame); border-radius: var(--radius); box-shadow: 8px 8px 0 var(--ink); }
+.contact-h { font-size: clamp(26px, 2.8vw, 36px); margin-bottom: 22px; }
+.contact-panel .form input, .contact-panel .form textarea, .contact-panel .form select { background: var(--bg); }
+.contact-panel .form .btn { min-width: 160px; justify-content: center; box-shadow: 4px 4px 0 var(--ink); }
+.contact-side { display: grid; gap: 14px; }
+.contact-card { display: block; padding: 20px 22px; color: var(--text); background: var(--surface); border: 2px solid var(--frame); border-radius: var(--radius); }
+.contact-card .kicker { display: block; margin: 0 0 8px; }
+.contact-card strong { display: block; font-size: clamp(18px, 1.7vw, 22px); font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.contact-card .line { display: block; margin-top: 6px; color: var(--text-3); font-size: 15px; }
+a.contact-card { transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+a.contact-card:hover { text-decoration: none; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); border-color: var(--accent-text); }
+.contact-mail strong { font-family: var(--mono); color: var(--accent-text); }
+.contact-links { list-style: none; margin: 0; padding: 0; }
+.contact-links li + li { border-top: 1px solid var(--line); }
+.contact-links a { display: flex; align-items: baseline; gap: 12px; padding: 11px 0; color: var(--text); font-weight: 500; }
+.contact-links a > span:last-child { margin-left: auto; color: var(--accent-text); }
+.contact-links .h { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contact-links a:hover { text-decoration: none; color: var(--accent-text); }
+.contact-links li:first-child a { padding-top: 2px; } .contact-links li:last-child a { padding-bottom: 2px; }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { a.contact-card { transition: none; } a.contact-card:hover { transform: none; } }

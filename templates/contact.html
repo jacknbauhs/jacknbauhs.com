@@ -7,8 +7,10 @@
   </div>
 </section>
 <section class="section" aria-label="Links and form">
-  <div class="wrap">
-    <form class="form form-wrap" data-site-form="contact" action="{{ links.form_endpoint }}" method="POST" enctype="multipart/form-data" novalidate>
+  <div class="wrap contact-grid">
+    <div class="contact-panel">
+    <h2 class="contact-h">Send a message</h2>
+    <form class="form" data-site-form="contact" action="{{ links.form_endpoint }}" method="POST" enctype="multipart/form-data" novalidate>
       <div class="form-row">
         <label>Name <input type="text" name="name" required autocomplete="name"></label>
         <label>Email <input type="email" name="email" required autocomplete="email"></label>
@@ -20,8 +22,18 @@
       <button class="btn" type="submit">Send</button>
       <p class="note form-status" role="status" aria-live="polite"></p>
     </form>
-    <p class="kicker">Follow Jack</p>
-    <div class="button-row">{% for c in links.personal %}<a class="btn btn-ghost" href="{{ c.url }}">{{ c.name }}</a>{% endfor %}</div>
+    </div>
+    <aside class="contact-side">
+      <div class="contact-card">
+        <span class="kicker">Follow Jack</span>
+        <ul class="contact-links">{% for c in links.personal %}<li><a href="{{ c.url }}"><span>{{ c.name }}</span><span aria-hidden="true">&rarr;</span></a></li>{% endfor %}</ul>
+      </div>
+      <div class="contact-card">
+        <span class="kicker">Astronaut Time</span>
+        <ul class="contact-links">{% for c in links.channels if c.url %}<li><a href="{{ c.url }}"><span>{{ c.name }}</span><span class="h">{{ c.handle }}</span><span aria-hidden="true">&rarr;</span></a></li>{% endfor %}</ul>
+      </div>
+      <a class="contact-card contact-sell" href="{{ base }}/sell-your-collection/"><span class="kicker">Selling cards?</span><strong>Sell your collection</strong><span class="line">That has its own form. &rarr;</span></a>
+    </aside>
   </div>
 </section>
 <script src="{{ base }}/assets/forms.js?v={{ build_date }}" defer></script>
