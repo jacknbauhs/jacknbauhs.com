@@ -5,24 +5,30 @@
     <p class="kicker"><a href="{{ base }}/film/">Film & Directing</a> · {{ p.kind }} · {{ p.year }}</p>
     <h1 id="h">{{ p.title }}{% if p.subtitle %} <span class="sub">// {{ p.subtitle }}</span>{% endif %}</h1>
     <p class="lede">{{ p.line }}</p>
+    {% if p.videos|length > 1 %}<p class="film-jump">{% for v in p.videos %}<a href="#film-{{ loop.index }}"><span aria-hidden="true">{{ "%02d"|format(loop.index) }}</span> {{ v.title }}</a>{% endfor %}</p>{% endif %}
   </div>
 </section>
 
 <section class="section" aria-label="Films">
   <div class="wrap">
     {% for v in p.videos %}
-    <article class="film-entry">
-      <div class="video-frame"><iframe src="https://player.vimeo.com/video/{{ v.vimeo }}?h={{ v.hash }}&title=0&byline=0&portrait=0&dnt=1" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="{{ v.title }}"></iframe></div>
-      <p class="film-alt"><a href="https://vimeo.com/{{ v.vimeo }}/{{ v.hash }}" rel="noopener">Not playing? Watch on Vimeo &rarr;</a></p>
-      <h2>{{ v.title }}</h2>
-      <dl class="credits">
-        {% for role, name in v.credits %}<div><dt>{{ role }}</dt><dd>{{ name }}</dd></div>{% endfor %}
-      </dl>
+    <article class="film-entry{% if v.credits|length > 8 %} film-entry-long{% endif %}" id="film-{{ loop.index }}">
+      <div class="film-screen">
+        <div class="video-frame"><iframe src="https://player.vimeo.com/video/{{ v.vimeo }}?h={{ v.hash }}&title=0&byline=0&portrait=0&dnt=1" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="{{ v.title }}"></iframe></div>
+        <p class="film-alt"><a href="https://vimeo.com/{{ v.vimeo }}/{{ v.hash }}" rel="noopener">Not playing? Watch on Vimeo &rarr;</a></p>
+      </div>
+      <div class="film-info">
+        {% if p.videos|length > 1 %}<p class="film-count"><span class="role-num" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span><span class="kicker">of {{ "%02d"|format(p.videos|length) }}</span></p>{% endif %}
+        <h2>{{ v.title }}</h2>
+        <dl class="credits">
+          {% for role, name in v.credits %}<div><dt>{{ role }}</dt><dd>{{ (name|e|string)|replace("Jack Bauhs", '<b class="me">Jack Bauhs</b>')|safe }}</dd></div>{% endfor %}
+        </dl>
+      </div>
     </article>
     {% endfor %}
     <nav class="prev-next" aria-label="More projects">
-      {% if prev %}<a href="{{ base }}/film/{{ prev.slug }}/"><span class="kicker">Previous</span>{{ prev.title }}</a>{% else %}<span></span>{% endif %}
-      {% if next %}<a class="right" href="{{ base }}/film/{{ next.slug }}/"><span class="kicker">Next</span>{{ next.title }}</a>{% endif %}
+      {% if prev %}<a href="{{ base }}/film/{{ prev.slug }}/">{% if prev.has_poster %}<img src="{{ base }}/assets/img/{{ prev.poster }}" alt="" loading="lazy">{% endif %}<span><span class="kicker">&larr; Previous</span><strong>{{ prev.title }}</strong></span></a>{% else %}<a href="{{ base }}/film/"><span><span class="kicker">&larr; Back</span><strong>All projects</strong></span></a>{% endif %}
+      {% if next %}<a class="right" href="{{ base }}/film/{{ next.slug }}/"><span><span class="kicker">Next &rarr;</span><strong>{{ next.title }}</strong></span>{% if next.has_poster %}<img src="{{ base }}/assets/img/{{ next.poster }}" alt="" loading="lazy">{% endif %}</a>{% else %}<a class="right" href="{{ base }}/film/"><span><span class="kicker">Back &rarr;</span><strong>All projects</strong></span></a>{% endif %}
     </nav>
   </div>
 </section>
