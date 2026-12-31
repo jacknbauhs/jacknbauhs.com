@@ -2,8 +2,10 @@
 {% block main %}
 <section class="page-hero" aria-labelledby="h">
   <div class="wrap">
+    <p class="kicker">Three shows a week</p>
     <h1 id="h">Astronaut Time</h1>
     <p class="lede">Pokémon market media, built on real data.</p>
+    <div class="button-row" style="margin-top:22px"><a class="btn" href="#shows">See the lineup</a><a class="btn btn-ghost" href="{% for c in links.channels if c.name == 'YouTube' %}{{ c.url }}{% endfor %}">Watch on YouTube</a></div>
   </div>
 </section>
 
@@ -56,9 +58,13 @@
 <section class="section" id="buy" aria-labelledby="buy-h">
   <div class="wrap">
     <div class="section-head"><h2 id="buy-h">Watch and buy</h2></div>
-    <div class="button-row">
-      {% for c in links.channels if c.url %}<a class="btn btn-ghost" href="{{ c.url }}">{{ c.name }}</a>{% endfor %}
-      {% for b in links.buy if b.name != "Whatnot" %}<a class="btn btn-ghost" href="{{ b.url }}">{{ b.name }}</a>{% endfor %}
+    <p class="kicker chan-k">Watch</p>
+    <div class="chans">
+      {% for c in links.channels if c.url and c.name != "Whatnot" %}<a class="chan" href="{{ c.url }}"><strong>{{ c.name }}</strong><span class="h">{{ c.handle }}</span><span class="role-go">Open &rarr;</span></a>{% endfor %}
+    </div>
+    <p class="kicker chan-k">Buy</p>
+    <div class="chans chans-buy">
+      {% for b in links.buy %}<a class="chan" href="{{ b.url }}"><strong>{{ b.name }}</strong><span class="h">{% if b.name == "Whatnot" %}Home of the monthly Tear or Keep Live{% else %}astronaut_time{% endif %}</span><span class="role-go">Open &rarr;</span></a>{% endfor %}
     </div>
   </div>
 </section>
