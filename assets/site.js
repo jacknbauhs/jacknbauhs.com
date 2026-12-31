@@ -395,6 +395,34 @@
     });
   })();
 
+  /* ---------- sets & releases: the source's headlines (set_news.json) and the release calendar (drops.json) ---------- */
+  (function () {
+    var newsEl = document.querySelector("[data-setnews]"), calEl = document.querySelector("[data-cal]");
+    if (!newsEl && !calEl) return;
+    function empty(t) { return '<li class="empty">' + esc(t) + "</li>"; }
+    Promise.all([load("set_news"), load("drops")]).then(function (r) {
+      var sn = r[0] || {}, dr = r[1] || {}, src = sn.source || {}, name = src.name || "the source";
+      if (newsEl) {
+        var items = (sn.items || []).filter(function (i) { return i.title && /^https:\/\//.test(i.url || ""); });
+        newsEl.innerHTML = items.map(function (i) {
+          return '<li><a href="' + esc(i.url) + '" rel="noopener"><span class="news-date mono">' + esc(fmtDate(i.published) || "New") + '</span><span class="news-title">' + esc(i.title) + '</span><span class="news-go mono">' + esc(name) + " ↗</span></a></li>";
+        }).join("") || empty("No set news in the last few weeks.");
+        var ns = document.querySelector("[data-setnews-src]");
+        if (ns) ns.textContent = items.length ? "Headlines by " + name + ", each linked to its article. Checked " + fmtDate(sn.as_of) + "." : "";
+      }
+      if (calEl) {
+        var t = today(), up = (dr.items || []).filter(function (i) { return /^pok/i.test(i.game || "") && String(i.date || "").slice(0, 10) >= t; })
+          .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+        calEl.innerHTML = up.map(function (i) {
+          var month = i.date_precision === "month";
+          return '<li><span class="cal-when">' + esc(month ? monthName(i.date).slice(0, 3) : fmtDate(i.date)) + (month ? '<i class="mono">day not set</i>' : "") + '</span><span class="cal-what"><strong>' + esc(i.name) + "</strong>" + (i.detail ? "<span>" + esc(i.detail) + "</span>" : "") + "</span></li>";
+        }).join("") || empty("Nothing dated on the calendar right now.");
+        var cs = document.querySelector("[data-cal-src]");
+        if (cs) cs.textContent = dr.as_of ? "Calendar kept by hand. Checked " + fmtDate(dr.as_of) + "." : "";
+      }
+    });
+  })();
+
   var tilesEls = document.querySelectorAll("[data-board-tiles]");
   var tickerEl = document.querySelector("[data-ticker]");
   var verdictEls = document.querySelectorAll("[data-verdicts]");

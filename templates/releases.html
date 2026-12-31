@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="page-hero" aria-labelledby="h">
+  <div class="wrap">
+    <p class="kicker">Pokémon TCG</p>
+    <h1 id="h">Sets &amp; releases</h1>
+    <p class="lede">What just got announced and what comes out next.</p>
+  </div>
+</section>
+
+<section class="section" id="news" aria-labelledby="news-h">
+  <div class="wrap rel">
+    <div class="rel-news">
+      <div class="section-head"><h2 id="news-h">Latest news</h2></div>
+      <ol class="news-list" data-setnews><li class="empty">Loading the headlines.</li></ol>
+      <p class="src mono" data-setnews-src></p>
+    </div>
+    <aside class="rel-cal" aria-labelledby="cal-h">
+      <div class="section-head"><h2 id="cal-h">Coming up</h2></div>
+      <ul class="cal-list" data-cal><li class="empty">Loading the calendar.</li></ul>
+      <p class="src mono" data-cal-src></p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

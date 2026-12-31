@@ -78,6 +78,8 @@ def main():
     pages.append(page("home.html", "/", "home", site["title"], site["description"]))
     pages.append(page("astronaut-time.html", "/astronaut-time/", "astronaut-time", "Astronaut Time | Pokémon market media, built on real data",
                       "The shows, the schedule, the numbers from Mission Control, and where Astronaut Time lives. Tear or Keep Tuesday, Ticker Thursday, Sold Saturday, The File."))
+    pages.append(page("releases.html", "/astronaut-time/releases/", "astronaut-time", "Pokémon TCG Sets & Releases | Astronaut Time",
+                      "The latest Pokémon TCG set and product news, and what releases next. Headlines link to their source."))
     pages.append(page("film.html", "/film/", "film", "Film & Directing | Jack Bauhs",
                       "Seven projects and twenty-one films: documentary, narrative, commercial series and VR, directed and cut by Jack Bauhs."))
     projects = film["projects"]

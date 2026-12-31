@@ -5,7 +5,7 @@
     <p class="kicker">Three shows a week</p>
     <h1 id="h">Astronaut Time</h1>
     <p class="lede">Pokémon market media, built on real data.</p>
-    <div class="button-row" style="margin-top:22px"><a class="btn" href="#shows">See the lineup</a><a class="btn btn-ghost" href="{% for c in links.channels if c.name == 'YouTube' %}{{ c.url }}{% endfor %}">Watch on YouTube</a></div>
+    <div class="button-row" style="margin-top:22px"><a class="btn" href="#shows">See the lineup</a><a class="btn btn-ghost" href="{{ base }}/astronaut-time/releases/">Sets &amp; releases</a><a class="btn btn-ghost" href="{% for c in links.channels if c.name == 'YouTube' %}{{ c.url }}{% endfor %}">Watch on YouTube</a></div>
   </div>
 </section>
 
