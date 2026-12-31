@@ -48,6 +48,26 @@
   </div>
 </section>
 
+{# Shown only once the board's verdicts feed has a verdict: site.js unhides it. #}
+<section class="section" id="tear-or-keep" data-verdicts-section aria-labelledby="tok-h" hidden>
+  <div class="wrap">
+    <div class="section-head"><h2 id="tok-h">{{ shows.flagship.name }}</h2><p class="lineup-sub">How the verdict is made.</p></div>
+    <div class="tok">
+      <div class="tok-how">
+        <p class="question">{{ shows.flagship.question }}</p>
+        <ol class="tok-steps">
+          {% for l in shows.flagship.lines %}<li><span class="role-num" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span><span>{{ l }}</span></li>{% endfor %}
+        </ol>
+        <p class="tok-check">{{ shows.flagship.check }}</p>
+      </div>
+      <div>
+        <p class="kicker tok-k">Latest verdicts</p>
+        <div class="verdict-slot" data-verdicts></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section videos" data-videos-section aria-labelledby="videos-h" hidden>
   <div class="wrap">
     <div class="section-head"><h2 id="videos-h">Latest</h2></div>
