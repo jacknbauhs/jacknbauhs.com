@@ -21,7 +21,7 @@
         {% if p.videos|length > 1 %}<p class="film-count"><span class="role-num" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span><span class="kicker">of {{ "%02d"|format(p.videos|length) }}</span></p>{% endif %}
         <h2>{{ v.title }}</h2>
         <dl class="credits">
-          {% for role, name in v.credits %}<div><dt>{{ role }}</dt><dd>{{ (name|e|string)|replace("Jack Bauhs", '<b class="me">Jack Bauhs</b>')|safe }}</dd></div>{% endfor %}
+          {% for role, name in v.credits %}<div><dt>{{ role }}</dt><dd>{% for part in name.split("Jack Bauhs") %}{{ part }}{% if not loop.last %}<b class="me">Jack Bauhs</b>{% endif %}{% endfor %}</dd></div>{% endfor %}
         </dl>
       </div>
     </article>
