@@ -382,6 +382,7 @@
       if (b) { b.textContent = gap === 0 ? "Today" : gap === 1 ? "Tomorrow" : "Next up"; b.hidden = false; }
     }
     var radar = document.querySelector("[data-radar]"); if (!radar) return;
+    radar.addEventListener("error", function (e) { var t = e.target; if (t && t.tagName === "IMG" && !t.classList.contains("noart")) { t.classList.add("noart"); t.src = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="; } }, true); /* a card picture TCGplayer won't serve */
     load("movers").then(function (m) {
       var items = ((m || {}).items || []).filter(function (i) { return i.id && i.change_pct != null; })
         .sort(function (a, c) { return Math.abs(c.change_pct) - Math.abs(a.change_pct); }).slice(0, 3);
