@@ -7,11 +7,33 @@
   </div>
 </section>
 
+<section class="section" aria-label="Day and night">
+  <div class="wrap shifts">
+    <article class="shift shift-day">
+      <p class="kicker">By day</p>
+      <h2>Enterprise technology sales at Docusign</h2>
+      <p class="line">Helping organizations streamline agreements and automate workflows.</p>
+    </article>
+    <article class="shift shift-night">
+      <p class="kicker">By night</p>
+      <h2>Mission Control</h2>
+      <p class="line">The market engine Jack built behind Astronaut Time.</p>
+      <a class="role-go" href="#data">How it works &darr;</a>
+    </article>
+  </div>
+</section>
+
 <section class="section" id="data" aria-labelledby="data-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="data-h">Mission Control</h2></div>
-    <p class="body" style="max-width:46em">The market engine Jack built behind Astronaut Time. It collects card-market data every night, checks every sold record before it counts, and publishes the results to a public board.</p>
-    <div class="button-row" style="margin-top:22px"><a class="btn btn-ghost" href="{{ site.board }}">Open Mission Control</a></div>
+    <div class="section-head"><h2 id="data-h">Mission Control</h2><p class="lineup-sub">Every night, in three steps.</p></div>
+    <ol class="steps">
+      <li class="step"><span class="role-num" aria-hidden="true">01</span><strong>Collects</strong><span class="line">Card-market data, every night.</span></li>
+      <li class="step"><span class="role-num" aria-hidden="true">02</span><strong>Checks</strong><span class="line">Every sold record, before it counts.</span></li>
+      <li class="step"><span class="role-num" aria-hidden="true">03</span><strong>Publishes</strong><span class="line">The results, to a public board.</span></li>
+    </ol>
+    <p class="kicker board-now">On the board right now</p>
+    {% include "_tiles.html" %}
+    <div class="button-row" style="margin-top:22px"><a class="btn" href="{{ site.board }}">Open Mission Control</a></div>
   </div>
 </section>
 {% endblock %}
