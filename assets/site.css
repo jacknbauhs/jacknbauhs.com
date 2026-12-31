@@ -616,3 +616,17 @@ a.contact-card:hover { text-decoration: none; transform: translate(-2px, -2px); 
 .contact-links li:first-child a { padding-top: 2px; } .contact-links li:last-child a { padding-bottom: 2px; }
 @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { a.contact-card { transition: none; } a.contact-card:hover { transform: none; } }
+
+/* Sell page: the deal as three numbered steps, then the form beside the answers */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.step { display: flex; flex-direction: column; padding: 24px 24px 26px; background: var(--surface); border: 2px solid var(--frame); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--ink); }
+.step strong { font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.step .line { margin-top: 10px; color: var(--text-2); font-size: 16px; line-height: 1.5; }
+.contact-card h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.contact-card p.line { margin-top: 8px; line-height: 1.5; color: var(--text-2); }
+.sell-how { margin: 0 0 4px; }
+.contact-panel .form label.check input { background: var(--bg); }
+@media (max-width: 900px) { .steps { grid-template-columns: 1fr; } }
+.contact-grid > * { min-width: 0; }
+.contact-panel .form input[type=file] { width: 100%; min-width: 0; }
+@media (max-width: 900px) { .sell-how { margin-top: 18px; } }

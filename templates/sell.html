@@ -7,21 +7,20 @@
     <div class="button-row" style="margin-top:22px"><a class="btn" href="#offer">Get an offer</a><a class="btn btn-ghost" href="mailto:{{ links.email }}?subject=Selling%20my%20collection&amp;body=Name%3A%0APhone%3A%0ACity%3A%0AWhat%20do%20you%20have%3F%0A%0A(Attach%20a%20few%20photos.)">Or email your photos</a></div>
   </div>
 </section>
-<section class="section" aria-labelledby="how-h">
+<section class="section" aria-labelledby="steps-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="how-h">How we buy</h2></div>
-    <div class="cards sell-cards">
-      <div class="card"><h3>How is the offer set?</h3><p class="line">We pay a stated percentage of recent sales. You see the sales and the percentage before you decide.</p></div>
-      <div class="card"><h3>Where do we meet?</h3><p class="line">In a public place in the Chicago area, during the day. Cards are checked for authenticity in person before payment.</p></div>
-      <div class="card"><h3>When do I get paid?</h3><p class="line">The same day we agree on a price. We both sign a simple one-page purchase agreement, and you keep a copy. All sales are final. You must be 18 or older and own the cards you are selling.</p></div>
-      <div class="card"><h3>What about my information?</h3><p class="line">What you send is used only to respond about your collection. It is never sold or shared.</p></div>
-    </div>
-    <p class="note" style="margin-top:18px">We may decline any collection, and you may decline any offer.</p>
+    <div class="section-head"><h2 id="steps-h">Three steps</h2></div>
+    <ol class="steps">
+      <li class="step"><span class="role-num" aria-hidden="true">01</span><strong>Send a few photos</strong><span class="line">Use the form below, or email them. Binders, singles, graded cards and sealed product are all fine.</span></li>
+      <li class="step"><span class="role-num" aria-hidden="true">02</span><strong>See the sales and the offer</strong><span class="line">We look up what your cards have actually sold for. You see the sales and the percentage before you decide.</span></li>
+      <li class="step"><span class="role-num" aria-hidden="true">03</span><strong>Meet and get paid</strong><span class="line">In a public place in the Chicago area, during the day. You are paid the same day we agree on a price.</span></li>
+    </ol>
   </div>
 </section>
 <section class="section" id="offer" aria-labelledby="offer-h">
-  <div class="wrap form-wrap">
-    <div class="section-head"><h2 id="offer-h">Get an offer</h2></div>
+  <div class="wrap contact-grid">
+    <div class="contact-panel">
+    <h2 class="contact-h" id="offer-h">Get an offer</h2>
     <form class="form" data-site-form="sell" action="{{ links.form_endpoint }}" method="POST" enctype="multipart/form-data" novalidate>
       <div class="form-row">
         <label>Name <input type="text" name="name" required autocomplete="name"></label>
@@ -46,6 +45,15 @@
       <button class="btn" type="submit">Send</button>
       <p class="note form-status" role="status" aria-live="polite"></p>
     </form>
+    </div>
+    <aside class="contact-side" aria-labelledby="how-h">
+      <h2 class="contact-h sell-how" id="how-h">How we buy</h2>
+      <div class="contact-card"><h3>How is the offer set?</h3><p class="line">We pay a stated percentage of recent sales. You see the sales and the percentage before you decide.</p></div>
+      <div class="contact-card"><h3>Where do we meet?</h3><p class="line">In a public place in the Chicago area, during the day. Cards are checked for authenticity in person before payment.</p></div>
+      <div class="contact-card"><h3>When do I get paid?</h3><p class="line">The same day we agree on a price. We both sign a simple one-page purchase agreement, and you keep a copy. All sales are final. You must be 18 or older and own the cards you are selling.</p></div>
+      <div class="contact-card"><h3>What about my information?</h3><p class="line">What you send is used only to respond about your collection. It is never sold or shared.</p></div>
+      <p class="note">We may decline any collection, and you may decline any offer.</p>
+    </aside>
   </div>
 </section>
 <script src="{{ base }}/assets/forms.js?v={{ build_date }}" defer></script>
